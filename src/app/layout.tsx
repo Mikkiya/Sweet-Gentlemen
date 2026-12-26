@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Cormorant_Garamond, Josefin_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { site } from "@/content/site";
 import { buildMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -9,27 +9,34 @@ import { PageTransition } from "@/components/layout/PageTransition";
 import { SkipLink } from "@/components/layout/SkipLink";
 import "@/styles/globals.css";
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
+// Kept in the project so builds don't depend on Google Fonts. Latin letters only;
+// the regular and medium/light weights share one variable file.
+const playfair = localFont({
+  src: [
+    { path: "../fonts/playfair-display.woff2", weight: "400 500", style: "normal" },
+    { path: "../fonts/playfair-display-italic.woff2", weight: "400 500", style: "italic" },
+  ],
   variable: "--font-playfair",
-  style: ["normal", "italic"],
-  weight: ["400", "500"],
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
+const cormorant = localFont({
+  src: [
+    { path: "../fonts/cormorant-garamond.woff2", weight: "500", style: "normal" },
+    { path: "../fonts/cormorant-garamond-italic.woff2", weight: "500", style: "italic" },
+  ],
   variable: "--font-cormorant",
-  style: ["normal", "italic"],
-  weight: ["500"],
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
-const josefin = Josefin_Sans({
-  subsets: ["latin"],
+const josefin = localFont({
+  src: "../fonts/josefin-sans.woff2",
+  weight: "300 400",
   variable: "--font-josefin",
-  weight: ["300", "400"],
   display: "swap",
+  adjustFontFallback: "Arial",
 });
 
 export const metadata: Metadata = {
