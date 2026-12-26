@@ -1,0 +1,571 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* The client dislikes the curly "&" of the brand fonts, so that one character
+   comes from Libre Baskerville (SIL Open Font License). */
+@font-face {
+  font-family: "Plain Ampersand";
+  font-style: normal;
+  font-weight: 100 900;
+  src: url("/fonts/ampersand-baskerville.ttf") format("truetype");
+  unicode-range: U+0026;
+}
+
+@font-face {
+  font-family: "Plain Ampersand";
+  font-style: italic;
+  font-weight: 100 900;
+  src: url("/fonts/ampersand-baskerville.ttf") format("truetype");
+  unicode-range: U+0026;
+}
+
+@theme {
+  --font-display: "Plain Ampersand", var(--font-playfair), ui-serif, serif;
+  --font-body: "Plain Ampersand", var(--font-cormorant), ui-serif, serif;
+  --font-label: "Plain Ampersand", var(--font-josefin), ui-sans-serif, sans-serif;
+
+  --color-blush: var(--color-blush);
+  --color-cream: var(--color-cream);
+  --color-plum: var(--color-plum);
+  --color-plum-deep: var(--color-plum-deep);
+  --color-plum-soft: var(--color-plum-soft);
+  --color-cocoa: var(--color-cocoa);
+  --color-rose-200: var(--color-rose-200);
+  --color-rose-300: var(--color-rose-300);
+  --color-mist: var(--color-mist);
+  --color-logo: var(--color-logo);
+  --color-kraft: var(--color-kraft);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+
+  /* Fluid type scale, mobile first: the min is the phone size (390px),
+     the max the desktop size (1440px). See DESIGN.md §2.2. */
+  --text-display-xl: clamp(2.125rem, 1.57rem + 2.3vw, 3.75rem);
+  --text-display-lg: clamp(2.25rem, 1.73rem + 2.15vw, 3.75rem);
+  --text-display-md: clamp(1.75rem, 1.4rem + 1.43vw, 2.75rem);
+  --text-h2: clamp(1.625rem, 1.37rem + 1.05vw, 2.375rem);
+  --text-h3: clamp(1.25rem, 1.16rem + 0.38vw, 1.5rem);
+  --text-quote: clamp(1.25rem, 1.08rem + 0.72vw, 1.75rem);
+  --text-stat: clamp(2.75rem, 2.05rem + 2.86vw, 4.75rem);
+  --text-lead: clamp(1.0625rem, 1.02rem + 0.19vw, 1.1875rem);
+  --text-body: clamp(1rem, 0.98rem + 0.1vw, 1.0625rem);
+  --text-small: clamp(0.9375rem, 0.92rem + 0.1vw, 1rem);
+  --text-eyebrow: 0.6875rem;
+  --text-label: 0.6875rem;
+  --text-micro: 0.625rem;
+
+  --ease-out-soft: var(--ease-out-soft);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-blush);
+    color: var(--color-plum);
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: var(--text-body);
+    font-variant-numeric: lining-nums; /* Cormorant's default old-style figures are hard to read */
+    line-height: 1.55;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: var(--color-plum);
+  }
+
+  a:hover {
+    color: var(--color-cocoa);
+  }
+
+  ::selection {
+    background-color: var(--color-plum);
+    color: var(--color-cream);
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer utilities {
+  .eyebrow {
+    font-family: var(--font-label);
+    font-size: var(--text-eyebrow);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .label {
+    font-family: var(--font-label);
+    font-size: var(--text-label);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .micro {
+    font-family: var(--font-label);
+    font-size: var(--text-micro);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .placeholder-texture {
+    background-image: repeating-linear-gradient(
+      135deg,
+      rgb(107 74 58 / 0.1) 0 1px,
+      transparent 1px 12px
+    );
+  }
+}
+
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Home hero: the cup label is pressed onto the photo, once, on load */
+@keyframes sticker-on {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px) rotate(-14deg) scale(1.12);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-6deg);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Motion. Uses `translate`/`scale` so it never overrides an element's own transform. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero: plays once on load; --delay staggers the lines */
+  .enter {
+    animation: fade-up 600ms var(--ease-out-soft) var(--delay, 0ms) both;
+  }
+
+  .enter-photo {
+    animation: settle 1400ms var(--ease-out-soft) both;
+  }
+
+  /* Scroll entrances, driven by <Reveal> */
+  [data-reveal="rise"][data-state],
+  [data-reveal="stagger"][data-state] > * {
+    transition:
+      opacity 600ms var(--ease-out-soft),
+      translate 600ms var(--ease-out-soft);
+  }
+
+  [data-reveal="rise"][data-state="hidden"],
+  [data-reveal="stagger"][data-state="hidden"] > * {
+    opacity: 0;
+    translate: 0 18px;
+  }
+
+  [data-reveal="stagger"][data-state="shown"] > :nth-child(2) {
+    transition-delay: 90ms;
+  }
+  [data-reveal="stagger"][data-state="shown"] > :nth-child(3) {
+    transition-delay: 180ms;
+  }
+  [data-reveal="stagger"][data-state="shown"] > :nth-child(4) {
+    transition-delay: 270ms;
+  }
+  [data-reveal="stagger"][data-state="shown"] > :nth-child(5) {
+    transition-delay: 360ms;
+  }
+
+  [data-reveal="photo"][data-state] img {
+    transition:
+      opacity 900ms var(--ease-out-soft),
+      scale 1200ms var(--ease-out-soft);
+  }
+
+  [data-reveal="photo"][data-state="hidden"] img {
+    opacity: 0;
+    scale: 1.1;
+  }
+
+  /* The line joining the three steps draws itself as they arrive */
+  .steps-line {
+    transform-origin: left;
+    transition: scale 900ms var(--ease-out-soft) 200ms;
+  }
+
+  [data-state="hidden"] > .steps-line {
+    scale: 0 1;
+  }
+}
+
+@keyframes settle {
+  from {
+    scale: 1.08;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+/* Scroll scenes. <ScrollScene> sets --p from 0 to 1 as you scroll; --t is one
+   item's own share of that, so items take turns. No --p means finished. */
+.tiramisu-layer {
+  --t: clamp(0, var(--p, 1) * (1 + 0.4 * var(--last)) - var(--i) * 0.4, 1);
+  position: absolute;
+  left: -2%;
+  width: 104%;
+  translate: calc(var(--side) * var(--t) * var(--t) * 104%) 0;
+  rotate: calc(var(--side) * var(--t) * 5deg);
+}
+
+.candles > li {
+  --t: clamp(0, var(--p, 1) * 3 - var(--i) * 0.5, 1);
+  /* Strongest halfway through lighting, gone once lit */
+  --flare: calc(4 * var(--t) * (1 - var(--t)));
+}
+
+/* Lights the link inside each row, or the row itself when it is plain text */
+.candles a,
+.candles a:hover,
+.candles > li:not(:has(a)) {
+  color: color-mix(in srgb, #ffc56e calc(var(--flare) * 100%), #fff);
+  opacity: calc(0.3 + 0.7 * var(--t));
+  text-shadow: 0 0 calc(var(--flare) * 26px) rgb(255 170 70 / 0.9);
+}
+
+.candles a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+/* Joins between home page sections. --swell is 0 as a section appears, 1 a quarter of
+   the way up, and 0 again once --p reaches 1. The short transitions take the jerk out
+   of a mouse wheel. */
+.edge {
+  --swell: calc(min(1, var(--p, 1) * 4) * (1 - var(--p, 1)) * 1.333);
+}
+
+.edge > div > * {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: bottom;
+  transition:
+    scale 400ms ease-out,
+    translate 400ms ease-out,
+    opacity 400ms ease-out;
+}
+
+.edge .edge-cream-front,
+.edge .edge-cream-back {
+  width: 200%;
+  height: 50%;
+  scale: 1 var(--swell);
+  translate: calc(var(--p, 1) * -14%) 0;
+}
+
+.edge .edge-cream-back {
+  height: 68%;
+  opacity: 0.3;
+  translate: calc(-28% + var(--p, 1) * 12%) 0;
+}
+
+.edge .edge-drizzle {
+  height: auto;
+  translate: 0 50%; /* sits on the join, half on each colour */
+}
+
+.edge-drizzle path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: calc(1 - var(--p, 1));
+  transition: stroke-dashoffset 500ms ease-out;
+}
+
+.edge .edge-doily {
+  height: 12px;
+  background: radial-gradient(24px 12px at 50% 100%, currentColor 96%, transparent) 50% 0 / 44px
+    12px;
+  scale: 1 var(--swell);
+}
+
+.edge .edge-dust {
+  opacity: var(--swell);
+}
+
+.edge .edge-plate {
+  height: 60%;
+  scale: 1 var(--swell);
+}
+
+.unfold > section {
+  --in: calc(1 - var(--p, 1));
+  clip-path: inset(0 calc(var(--in) * 6%) round calc(var(--in) * 36px) calc(var(--in) * 36px) 0 0);
+  transition: clip-path 400ms ease-out;
+}
+
+/* Gallery page: each photo warms from cocoa tones to full colour as it comes up */
+.warming img {
+  filter: sepia(calc(1 - var(--p, 1))) brightness(calc(0.55 + 0.45 * var(--p, 1)));
+}
+
+.served > * {
+  --t: clamp(0, var(--p, 1) * 1.6 - var(--n) * 0.2, 1);
+  --away: calc((1 - var(--t)) * (1 - var(--t)) * (1 + 2 * var(--t)));
+  outline: 3px solid #fff;
+  /* Half a tile plus half the gap brings each of the four to the middle */
+  translate: calc(var(--away) * var(--dx) * (50% + 6px)) calc(var(--away) * var(--dy) * (50% + 6px));
+  rotate: calc(var(--away) * var(--tilt));
+}
+
+.served > :nth-child(1) {
+  --n: 3;
+  --dx: 1;
+  --dy: 1;
+  --tilt: -9deg;
+}
+.served > :nth-child(2) {
+  --n: 2;
+  --dx: -1;
+  --dy: 1;
+  --tilt: 6deg;
+}
+.served > :nth-child(3) {
+  --n: 1;
+  --dx: 1;
+  --dy: -1;
+  --tilt: -3deg;
+}
+.served > :nth-child(4) {
+  --n: 0;
+  --dx: -1;
+  --dy: -1;
+  --tilt: 11deg;
+}
+
+@media (min-width: 48rem) {
+  .served > * {
+    --dy: 0 !important;
+  }
+  .served > :nth-child(1) {
+    --dx: 3;
+  }
+  .served > :nth-child(2) {
+    --dx: 1;
+  }
+  .served > :nth-child(3) {
+    --dx: -1;
+  }
+  .served > :nth-child(4) {
+    --dx: -3;
+  }
+}
+
+/* The visible stretch of ribbon runs from --tail to --head (0 to 100 along the path).
+   It first crosses the screen, then both loose ends draw in and leave the bow. */
+.bow-tie path {
+  --run: clamp(0, var(--p, 1) / 0.7, 1);
+  --tie: clamp(0, (var(--p, 1) - 0.7) / 0.3, 1);
+  --tail: calc(var(--tie) * var(--bow-start));
+  --head: calc(var(--run) * 100 - var(--tie) * (100 - var(--bow-end)));
+  --bow-start: 36.1;
+  --bow-end: 64;
+  stroke-dasharray: calc(var(--head) - var(--tail)) 200;
+  stroke-dashoffset: calc(-1 * var(--tail));
+}
+
+/* Hidden while the powder falls. Shows by itself if the script never arrives. */
+@media (prefers-reduced-motion: no-preference) {
+  .dusted {
+    animation: dusted-wait 3.5s step-end;
+  }
+}
+
+@keyframes dusted-wait {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* The client wants running text justified, and centred where it sits under centred
+   headings. Unlayered so these beat the Tailwind utilities. */
+p,
+main li {
+  text-align: justify;
+  hyphens: auto;
+}
+
+.text-center p,
+p.text-center,
+.text-center li {
+  text-align: center;
+  hyphens: manual;
+}
+
+/* Too narrow a column to justify without large gaps */
+footer p {
+  text-align: left;
+}
+
+/* Labels and numbers are not running text */
+.eyebrow,
+.label,
+.micro {
+  hyphens: manual;
+}
+
+@media (min-width: 64rem) {
+  .lg\:text-left p {
+    text-align: left;
+  }
+}
+
+/* Moving between pages (PageTransition): the new page rises behind a curved edge while
+   the old one drifts up and dims. The header has its own name, so it stays put on top. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: page-leave 850ms cubic-bezier(0.45, 0, 0.15, 1) both;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation-name: page-rise;
+}
+
+::view-transition-group(site-header),
+::view-transition-old(site-header),
+::view-transition-new(site-header) {
+  animation-duration: 600ms;
+}
+
+@keyframes page-leave {
+  to {
+    translate: 0 -5%;
+    filter: brightness(0.7);
+  }
+}
+
+@keyframes page-rise {
+  from {
+    clip-path: ellipse(90% 0% at 50% 100%);
+    translate: 0 6%;
+  }
+  to {
+    clip-path: ellipse(200% 104% at 50% 100%);
+  }
+}
+
+/* Fades a video out towards its edges, into the photo it lies on */
+.soft-edges {
+  mask:
+    linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+    linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+  mask-composite: intersect;
+}
+
+/* Home occasions: a clear photo that softens while the words come in over it.
+   Clear until --p 0.12, fully soft by 0.6; the words arrive between 0.38 and 0.62. */
+.unveil {
+  --soft: clamp(0, (var(--p, 1) - 0.12) / 0.48, 1);
+  --words: clamp(0, (var(--p, 1) - 0.38) / 0.24, 1);
+  --names: clamp(0, (var(--p, 1) - 0.46) / 0.5, 1);
+}
+
+/* Tabbing to a name brings everything in, wherever the page is scrolled */
+.unveil:has(a:focus-visible) {
+  --p: 1 !important;
+}
+
+.unveil-photo {
+  filter: blur(calc(var(--soft) * 6px));
+  scale: calc(1 + var(--soft) * 0.06);
+}
+
+.unveil-shade {
+  opacity: calc(var(--soft) * 0.58);
+}
+
+.unveil-content {
+  /* Behind the photo until it shows, so unseen names can't be clicked */
+  z-index: calc(var(--words) * 20 - 1);
+  opacity: var(--words);
+  translate: 0 calc((1 - var(--words)) * 28px);
+}
+
+.unveil .candles {
+  --p: var(--names);
+}
+
+/* Takes the steps out of a mouse wheel */
+.unveil-photo,
+.unveil-shade,
+.unveil-content {
+  transition:
+    filter 350ms ease-out,
+    scale 350ms ease-out,
+    opacity 350ms ease-out,
+    translate 350ms ease-out;
+}

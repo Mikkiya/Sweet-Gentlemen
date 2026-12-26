@@ -1,0 +1,40 @@
+/**
+ * Design tokens — see DESIGN.md §2 for rationale.
+ * Exposed to Tailwind v4 via @theme in globals.css.
+ */
+:root {
+  /* Colour */
+  --color-blush: #f6ece4;
+  --color-cream: #fdfaf7;
+  --color-plum: #24140a;
+  --color-plum-deep: #170c05;
+  --color-plum-soft: #3a2315;
+  --color-cocoa: #6b4a3a;
+  --color-rose-200: #f0e4da;
+  --color-rose-300: #ecded3;
+  --color-mist: #eee2d8;
+  --color-logo: #492e1a;
+  --color-kraft: #c9a57b; /* paper cup colour: only for the cup-label sticker */
+  --color-line: rgb(36 20 10 / 0.2);
+  --color-line-dark: rgb(246 236 228 / 0.3);
+
+  /* Flavour tints */
+  --tint-tiramisu-classic: #6b4a3a;
+  --tint-tiramisu-blacktie: #2a2224;
+  --tint-tiramisu-sweetheart: #c9787e;
+  --tint-cheesecake-classic: #e4c9a0;
+  --tint-cheesecake-blush: #d9828a;
+  --tint-cheesecake-blue: #5b5f92;
+  --tint-brownie: #5a3324;
+  --tint-kulfi: #c9a55a;
+  --tint-popsicle: #d86a7c;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.15, 1);
+}
