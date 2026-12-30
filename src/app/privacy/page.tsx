@@ -73,9 +73,9 @@ export default function PrivacyPage() {
 
       <h2>Cookies and embedded content</h2>
       <p>
-        Our website does not use advertising or analytics cookies. The home page shows a video from
-        Instagram. Instagram may set cookies and receive information about your visit when that
-        video loads.
+        Our website does not use advertising or analytics cookies. The videos on our gallery page
+        are shown from Instagram. Instagram may set cookies and receive information about your visit
+        when you open them.
       </p>
 
       <h2>How long we keep it</h2>

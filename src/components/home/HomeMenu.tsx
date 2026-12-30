@@ -8,6 +8,7 @@ import { productCategories } from "@/content/products";
 import { LoopingVideo } from "./LoopingVideo";
 import { PhotoSlot } from "./PhotoSlot";
 import { SectionIntro } from "./SectionIntro";
+import { TowerSifting } from "./TowerSifting";
 
 type Slide = DessertPicture & {
   name: string;
@@ -23,6 +24,8 @@ type Slide = DessertPicture & {
   /** For a picture with an upright phone version */
   tallVideo?: string;
   tallStageWidth?: string;
+  /** The glass tower builds itself and is dusted with cocoa */
+  sifting?: boolean;
 };
 
 const pictures: Record<string, (DessertPicture & Partial<Slide>)[]> = {
@@ -46,10 +49,7 @@ const pictures: Record<string, (DessertPicture & Partial<Slide>)[]> = {
       ...dessertPictures.brownies,
     },
   ],
-  // An upright photo, so it gets a frame to make it the same size as the others
-  "tiramisu-glass-tower": [
-    { videoFills: true, frame: "bg-[#f7e3ce]", ...dessertPictures.glassTower },
-  ],
+  "tiramisu-glass-tower": [{ sifting: true, ...dessertPictures.glassTower }],
   // One page on the menu, but a picture each, so they take a turn each here
   "kulfi-and-popsicles": [
     { name: "Kulfi", video: "/videos/kulfi.mp4", ...dessertPictures.kulfi },
@@ -156,6 +156,7 @@ export function HomeMenu() {
                       fill={slide.videoFills ? slide.fit : undefined}
                     />
                   )}
+                  {slide.sifting && <TowerSifting playing={index === active} />}
                   {slide.tallVideo && (
                     <LoopingVideo
                       src={slide.tallVideo}

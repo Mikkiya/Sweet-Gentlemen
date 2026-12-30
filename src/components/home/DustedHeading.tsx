@@ -35,7 +35,7 @@ export function DustedHeading({
       h1.style.opacity = "1";
     };
 
-    document.fonts.ready.then(() => {
+    Promise.all([document.fonts.ready, introLifted()]).then(() => {
       // The CSS shows the words by itself after a few seconds; if that has already
       // happened (slow connection, reduced motion), leave them alone.
       if (cancelled || getComputedStyle(h1).opacity !== "0") return;
@@ -94,6 +94,14 @@ export function DustedHeading({
         style={{ top: -HEADROOM, height: `calc(100% + ${HEADROOM + 20}px)` }}
       />
     </div>
+  );
+}
+
+/** Resolves once the logo opening is out of the way, or at once if it isn't playing. */
+function introLifted() {
+  if (document.documentElement.dataset.intro !== "play") return Promise.resolve();
+  return new Promise<void>((resolve) =>
+    window.addEventListener("intro-lift", () => resolve(), { once: true }),
   );
 }
 

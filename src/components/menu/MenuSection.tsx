@@ -16,7 +16,6 @@ export function MenuSection({
   title,
   lead,
   picture,
-  upright = false,
   children,
 }: {
   id: string;
@@ -26,8 +25,6 @@ export function MenuSection({
   title?: ReactNode;
   lead: string;
   picture: DessertPicture;
-  /** For a tall picture or video, shown in a narrower frame */
-  upright?: boolean;
   children: ReactNode;
 }) {
   const dark = tone === "dark";
@@ -48,16 +45,12 @@ export function MenuSection({
           {lead}
         </SectionIntro>
       </ScrollScene>
-      <div className={clsx("mx-auto mb-10", upright ? "max-w-[405px]" : "max-w-[720px]")}>
+      <div className="mx-auto mb-10 max-w-[720px]">
         <PhotoSlot
           tone={tone}
           src={picture.src}
           alt={picture.alt}
-          className={clsx(
-            "w-full",
-            upright ? "aspect-[9/16]" : "aspect-[4/3] md:aspect-[16/9]",
-            picture.frame,
-          )}
+          className={clsx("w-full", "aspect-[4/3] md:aspect-[16/9]", picture.frame)}
           imageClassName={picture.fit}
           sizes="(min-width: 784px) 720px, 100vw"
         >

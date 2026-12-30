@@ -11,7 +11,7 @@ export function SectionIntro({
   eyebrow: string;
   /** Leave out where the page title already says it */
   title?: ReactNode;
-  /** The heading rises into place as it scrolls into view; used on the home page only */
+  /** The heading rises into place as it scrolls into view; used on the home and About pages */
   animated?: boolean;
   children?: ReactNode;
 }) {

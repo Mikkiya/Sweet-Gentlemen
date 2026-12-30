@@ -4,6 +4,7 @@ import { site } from "@/content/site";
 import { buildMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { organizationSchema } from "@/components/seo/schema";
+import { LogoIntroScript } from "@/components/home/LogoIntro";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { SkipLink } from "@/components/layout/SkipLink";
@@ -54,8 +55,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-LK" className={`${playfair.variable} ${cormorant.variable} ${josefin.variable}`}>
+    // The home page's opening marks <html> before React starts (LogoIntro)
+    <html
+      lang="en-LK"
+      suppressHydrationWarning
+      className={`${playfair.variable} ${cormorant.variable} ${josefin.variable}`}
+    >
       <body>
+        <LogoIntroScript />
         <JsonLd data={organizationSchema()} />
         <SkipLink />
         {children}

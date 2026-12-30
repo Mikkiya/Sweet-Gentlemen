@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import serverWithGuests from "../../../public/images/home/contact-hero.jpg";
 import { buildMetadata } from "@/lib/seo";
 import { site } from "@/content/site";
 import { generalFaqs } from "@/content/faqs";
@@ -26,6 +27,8 @@ export default function ContactPage() {
       <main id="main">
         <JsonLd data={faqSchema(generalFaqs)} />
         <MenuHero
+          photo={serverWithGuests}
+          photoClassName="object-[50%_22%]"
           title={
             <>
               Let&apos;s plan something <em>sweet</em>
@@ -35,7 +38,7 @@ export default function ContactPage() {
           <p className="opacity-75">Tell us about your event. We reply within a day.</p>
         </MenuHero>
 
-        <section className="text-plum bg-white px-5 py-12 sm:px-8 lg:py-24">
+        <section className="bg-plum px-5 py-12 text-white sm:px-8 lg:py-24">
           <div className="mx-auto max-w-[640px]">
             <Suspense fallback={null}>
               <EnquiryForm />
@@ -45,7 +48,7 @@ export default function ContactPage() {
 
         <ContactDetails />
 
-        <section className="text-plum bg-white px-5 py-16 sm:px-8 lg:py-28">
+        <section className="bg-plum px-5 py-16 text-white sm:px-8 lg:py-28">
           <SectionIntro
             eyebrow="Questions"
             title={
@@ -54,7 +57,7 @@ export default function ContactPage() {
               </>
             }
           />
-          <FaqList faqs={generalFaqs} />
+          <FaqList faqs={generalFaqs} tone="dark" />
         </section>
       </main>
       <HomeFooter />

@@ -3,6 +3,7 @@ import { buildMetadata } from "@/lib/seo";
 import { site } from "@/content/site";
 import { HomeHeader } from "@/components/home/HomeHeader";
 import { HomeHero } from "@/components/home/HomeHero";
+import { LogoIntro } from "@/components/home/LogoIntro";
 import { HomeStory } from "@/components/home/HomeStory";
 import { HomeMenu } from "@/components/home/HomeMenu";
 import { HomePackages } from "@/components/home/HomePackages";
@@ -23,6 +24,7 @@ export const metadata: Metadata = buildMetadata({
 export default function HomePage() {
   return (
     <>
+      <LogoIntro />
       <HomeHeader />
       <main id="main">
         <HomeHero />

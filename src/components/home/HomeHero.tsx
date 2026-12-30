@@ -12,7 +12,7 @@ export function HomeHero() {
         <PhotoSlot
           src={headerPoster}
           alt="Sweet Gentlemen servers carrying dessert trays to guests at weddings and parties"
-          className="absolute! inset-0"
+          className="hero-photo absolute! inset-0"
           sizes="(min-width: 1024px) 50vw, 100vw"
           priority
         >
@@ -24,11 +24,13 @@ export function HomeHero() {
       </div>
 
       <div className="flex flex-1 flex-col items-center justify-center gap-4 px-5 pt-6 pb-10 text-center lg:items-start lg:px-10 lg:pt-24 lg:text-left xl:px-16">
-        <p className="eyebrow">Dessert catering in Sri Lanka</p>
+        <p className="hero-line eyebrow">Dessert catering in Sri Lanka</p>
         <DustedHeading className="max-w-[14ch] text-[length:var(--text-display-lg)] leading-[1.1]">
           Desserts, served by <em>gentlemen</em>
         </DustedHeading>
-        <p className="max-w-[44ch] text-[length:var(--text-lead)]">{founderStory.paragraphs[0]}</p>
+        <p className="hero-line max-w-[44ch] text-[length:var(--text-lead)]">
+          {founderStory.paragraphs[0]}
+        </p>
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 import { Resend } from "resend";
 import type { EnquiryInput } from "@/lib/validation";
+import { customDesserts, getPackageBySlug } from "@/content/packages";
 
 function getResend() {
   const apiKey = process.env.RESEND_API_KEY;
@@ -9,6 +10,10 @@ function getResend() {
 
 export async function sendEnquiryEmail(data: EnquiryInput) {
   const resend = getResend();
+  const customPackage = customDesserts
+    .filter(({ slug }) => data.customPackage[slug])
+    .map(({ slug, name }) => `- ${name} for ${Number(data.customPackage[slug])} people`)
+    .join("\n");
   const to = process.env.ENQUIRY_TO_EMAIL;
   const from = process.env.ENQUIRY_FROM_EMAIL;
 
@@ -20,6 +25,7 @@ export async function sendEnquiryEmail(data: EnquiryInput) {
       phone: data.phone,
       eventType: data.eventType,
       eventDate: data.eventDate,
+      customPackage,
     });
     return { sent: false as const };
   }
@@ -33,7 +39,10 @@ export async function sendEnquiryEmail(data: EnquiryInput) {
     `Event date: ${data.eventDate}`,
     `Guest count: ${data.guestCount}`,
     data.venue ? `Venue / city: ${data.venue}` : null,
-    data.packageInterest ? `Package interest: ${data.packageInterest}` : null,
+    data.packageInterest
+      ? `Package interest: ${getPackageBySlug(data.packageInterest)?.name ?? data.packageInterest}`
+      : null,
+    customPackage ? `Custom package:\n${customPackage}` : null,
     data.message ? `Message:\n${data.message}` : null,
   ].filter(Boolean);
 

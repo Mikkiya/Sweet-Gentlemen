@@ -104,7 +104,8 @@ export function HomeHeader() {
         <nav
           id="home-menu"
           aria-label="Primary"
-          className="bg-plum fixed inset-0 flex flex-col items-center justify-center gap-2 lg:hidden"
+          // A phone on its side is too short for one column
+          className="bg-plum fixed inset-0 flex flex-col items-center justify-center gap-2 lg:hidden [@media(max-height:530px)]:grid [@media(max-height:530px)]:grid-cols-3 [@media(max-height:530px)]:content-center [@media(max-height:530px)]:justify-items-center [@media(max-height:530px)]:px-16"
         >
           {navLinks.map((link) => (
             <Link

@@ -5,6 +5,7 @@ import { AboutFounder } from "@/components/about/AboutFounder";
 import { AboutHero } from "@/components/about/AboutHero";
 import { AboutKitchen } from "@/components/about/AboutKitchen";
 import { AboutStory } from "@/components/about/AboutStory";
+import { AboutTeam } from "@/components/about/AboutTeam";
 import { AboutValues } from "@/components/about/AboutValues";
 import { HomeContact } from "@/components/home/HomeContact";
 import { HomeFooter } from "@/components/home/HomeFooter";
@@ -28,6 +29,7 @@ export default function AboutPage() {
         <AboutValues />
         <AboutKitchen />
         <AboutFounder />
+        <AboutTeam />
         <HomePromise />
         <HomeContact />
       </main>

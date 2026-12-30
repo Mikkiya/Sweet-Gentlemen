@@ -43,10 +43,84 @@ test("gallery lightbox opens and closes", async ({ page }) => {
   await expect(page.getByRole("dialog")).toBeHidden();
 });
 
+test("gallery switches between photos and videos", async ({ page }) => {
+  // Instagram itself isn't under test
+  await page.route("https://www.instagram.com/**", (route) => route.abort());
+  await page.goto("/gallery", { waitUntil: "networkidle" });
+  const photos = page.locator("button[aria-label^='View photo']");
+  const reels = page.locator("main iframe[src^='https://www.instagram.com/reel/']");
+  await expect(photos.first()).toBeVisible();
+  await expect(reels).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Videos", exact: true }).click();
+  await expect(photos).toHaveCount(0);
+  await expect(reels).toHaveCount(5);
+
+  await page.getByRole("button", { name: "Photos", exact: true }).click();
+  await expect(photos.first()).toBeVisible();
+});
+
 test("contact form shows validation errors when empty", async ({ page }) => {
   await page.goto("/contact");
   await page.getByRole("button", { name: /send enquiry/i }).click();
   await expect(page.getByRole("alert").first()).toBeVisible();
+});
+
+test("contact form only accepts Sri Lankan mobile numbers", async ({ page }) => {
+  await page.goto("/contact", { waitUntil: "networkidle" });
+  const phone = page.getByLabel("Mobile / WhatsApp");
+  const error = page.getByText("Please enter a 10-digit Sri Lankan mobile number");
+
+  for (const invalid of ["077123456", "0112345678", "0731234567", "+447911123456"]) {
+    await phone.fill(invalid);
+    await phone.blur();
+    await expect(error, invalid).toBeVisible();
+  }
+  await phone.fill("0771234567");
+  await expect(error).toBeHidden();
+
+  await phone.fill("");
+  await phone.pressSequentially("077-abc 123 45678999");
+  await expect(phone).toHaveValue("0771234567");
+  await phone.fill("+94 77 123 4567");
+  await expect(phone).toHaveValue("0771234567");
+});
+
+test("contact form number fields only take digits", async ({ page }) => {
+  await page.goto("/contact", { waitUntil: "networkidle" });
+  for (const label of ["Guest count", "Cheesecake, number of people"]) {
+    const field = page.getByLabel(label);
+    await field.pressSequentially("a1-2.0 e");
+    await expect(field).toHaveValue("120");
+    await field.fill("0");
+    await field.blur();
+    await expect(field).toHaveAttribute("aria-invalid", "true");
+    await field.fill("50");
+    await expect(field).not.toHaveAttribute("aria-invalid");
+  }
+});
+
+test("contact form suggests cities as you type", async ({ page }) => {
+  await page.goto("/contact", { waitUntil: "networkidle" });
+  const venue = page.getByRole("combobox", { name: "Venue / city" });
+  const options = page.getByRole("listbox", { name: "Suggested cities" }).getByRole("option");
+
+  await venue.pressSequentially("neg");
+  await options.filter({ hasText: "Negombo" }).click();
+  await expect(venue).toHaveValue("Negombo");
+  await expect(options).toHaveCount(0);
+
+  // A venue typed first is kept, and the keyboard works too
+  await venue.fill("Garden Hall, kand");
+  await expect(options.first()).toHaveText("Kandy");
+  await venue.press("ArrowDown");
+  await venue.press("Enter");
+  await expect(venue).toHaveValue("Garden Hall, Kandy");
+
+  await venue.fill("Somewhere else");
+  await expect(options).toHaveCount(0);
+  await venue.blur();
+  await expect(venue).toHaveValue("Somewhere else");
 });
 
 test("mobile menu opens and closes", async ({ page, isMobile }) => {

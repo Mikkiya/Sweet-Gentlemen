@@ -27,3 +27,17 @@ export const galleryPhotos: { src: StaticImageData; alt: string }[] = [
   { src: scoopingClose, alt: "A gold spoon filling a cup with tiramisu" },
   { src: trayCloseUp, alt: "Cups and tiramisu trays ready to serve" },
 ];
+
+/**
+ * The client's Instagram reels, shown in this order. The id is the part of the reel's
+ * address after /reel/. Reels must be public and upright (9:16).
+ */
+export const galleryReels: { id: string; title: string }[] = [
+  // These play on the site
+  { id: "DeW0Zy5sqwH", title: "Serving the guests" },
+  { id: "DdO3QL_sszt", title: "The gentlemen arrive" },
+  // Instagram only plays these on its own site, most likely because of their music
+  { id: "Dhfhm3VhP-C", title: "Sunset by the water" },
+  { id: "Dg4Zkt4Id-A", title: "In the garden" },
+  { id: "DdBplfuSaSU", title: "Making tiramisu" },
+];

@@ -1,14 +1,14 @@
 "use server";
 
 import { headers } from "next/headers";
-import { enquirySchema } from "@/lib/validation";
+import { parseEnquiry, type FieldErrors } from "@/lib/validation";
 import { sendEnquiryEmail } from "@/lib/email";
 import { isRateLimited } from "@/lib/rate-limit";
 
 export type EnquiryState = {
   status: "idle" | "success" | "error";
   message?: string;
-  fieldErrors?: Record<string, string>;
+  fieldErrors?: FieldErrors;
 };
 
 export async function submitEnquiry(
@@ -26,25 +26,19 @@ export async function submitEnquiry(
     };
   }
 
-  const raw = Object.fromEntries(formData.entries());
-  const parsed = enquirySchema.safeParse(raw);
+  const { data, fieldErrors } = parseEnquiry(formData);
 
-  if (!parsed.success) {
-    const fieldErrors: Record<string, string> = {};
-    for (const issue of parsed.error.issues) {
-      const key = issue.path[0];
-      if (typeof key === "string" && !fieldErrors[key]) fieldErrors[key] = issue.message;
-    }
+  if (!data) {
     return { status: "error", message: "Please check the highlighted fields.", fieldErrors };
   }
 
   // Honeypot caught something — silently pretend success so bots move on.
-  if (parsed.data.company) {
+  if (data.company) {
     return { status: "success" };
   }
 
   try {
-    await sendEnquiryEmail(parsed.data);
+    await sendEnquiryEmail(data);
   } catch (error) {
     console.error("[contact] failed to send enquiry email", error);
     return {

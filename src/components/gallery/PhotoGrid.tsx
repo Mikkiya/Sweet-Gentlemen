@@ -72,7 +72,8 @@ export function PhotoGrid() {
           aria-label={photo.alt}
           className="bg-plum-deep fixed inset-0 m-0 flex h-dvh max-h-none w-screen max-w-none flex-col gap-3 p-4 text-white"
         >
-          <div className="flex justify-end">
+          {/* On a phone held sideways the buttons sit beside the photo, to leave it the height */}
+          <div className="flex justify-end [@media(max-height:530px)]:absolute [@media(max-height:530px)]:top-4 [@media(max-height:530px)]:right-4 [@media(max-height:530px)]:z-10">
             <button
               type="button"
               onClick={() => setOpen(null)}
@@ -85,7 +86,7 @@ export function PhotoGrid() {
           <div className="relative flex-1">
             <Image src={photo.src} alt={photo.alt} fill sizes="100vw" className="object-contain" />
           </div>
-          <div className="flex justify-center gap-6">
+          <div className="flex justify-center gap-6 [@media(max-height:530px)]:absolute [@media(max-height:530px)]:right-4 [@media(max-height:530px)]:bottom-4 [@media(max-height:530px)]:z-10 [@media(max-height:530px)]:gap-3">
             <button
               type="button"
               onClick={() => step(-1)}

@@ -1,11 +1,13 @@
 import { PhotoSlot } from "@/components/home/PhotoSlot";
 import { SectionIntro } from "@/components/home/SectionIntro";
+import { Reveal } from "@/components/ui/Reveal";
 import { teamMembers } from "@/content/team";
 
 export function AboutFounder() {
   return (
     <section className="bg-plum px-5 py-16 text-white sm:px-8 lg:py-28">
       <SectionIntro
+        animated
         eyebrow="Meet the founder"
         title={
           <>
@@ -15,7 +17,12 @@ export function AboutFounder() {
       />
       <ul className="mx-auto flex max-w-[1040px] flex-wrap justify-center gap-8">
         {teamMembers.map((member) => (
-          <li key={member.name} className="w-full max-w-[300px] text-center">
+          <Reveal
+            as="li"
+            variant="photo"
+            key={member.name}
+            className="w-full max-w-[300px] text-center"
+          >
             <PhotoSlot
               tone="dark"
               src={member.image}
@@ -24,8 +31,10 @@ export function AboutFounder() {
               imageClassName="object-cover object-top"
               sizes="300px"
             />
-            <h3 className="mt-4 text-center! text-[length:var(--text-h3)] leading-tight">{member.name}</h3>
-          </li>
+            <h3 className="mt-4 text-center! text-[length:var(--text-h3)] leading-tight">
+              {member.name}
+            </h3>
+          </Reveal>
         ))}
       </ul>
     </section>

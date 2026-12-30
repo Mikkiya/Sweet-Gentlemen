@@ -45,9 +45,9 @@ export const dessertPictures = {
     fit: "object-contain",
   },
   glassTower: {
-    src: "/images/home/tiramisu-tower-poster.jpg",
-    video: "/videos/tiramisu-tower.mp4",
+    src: "/images/home/tiramisu-tower.webp",
     alt: "A tiered tower of tiramisu served in martini glasses",
+    frame: "bg-[#feeedc]",
     fit: "object-contain",
   },
 } satisfies Record<string, DessertPicture>;

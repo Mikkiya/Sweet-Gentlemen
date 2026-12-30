@@ -54,18 +54,15 @@ export const packages: Package[] = [
   },
   {
     slug: "tiramisu-glass-tower",
-    // Cut out from the tower video's own footage, to match the other packages
-    picture: {
-      src: "/images/home/tiramisu-tower-cutout.jpg",
-      alt: dessertPictures.glassTower.alt,
-      frame: "bg-[#feeedc]",
-      fit: "object-contain",
-    },
+    picture: dessertPictures.glassTower,
     name: "Tiramisu Glass Tower",
     guests: `${glassTower.glasses} martini glasses`,
     inclusions: glassTower.includes,
   },
 ];
+
+/** Desserts clients can mix in a custom package. The glass tower is left out as it's a fixed size. */
+export const customDesserts = packages.filter((pkg) => pkg.slug !== "tiramisu-glass-tower");
 
 export const dessertButlerService = {
   title: "Dessert Butler Service",

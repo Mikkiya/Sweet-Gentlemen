@@ -41,7 +41,7 @@ export default function AllergensPage() {
           flavours if you require egg-free options.
         </li>
       </ul>
-      <p>
+      <p className="text-left">
         For full ingredient lists or to discuss a guest&apos;s specific allergy, contact us at{" "}
         <a href={`mailto:${site.email}`}>{site.email}</a> before your event.
       </p>

@@ -103,7 +103,7 @@ export function KulfiAndPopsicleMenu() {
           {popsicleCollections.map((collection) => (
             <div key={collection.name}>
               <h3 className="text-2xl leading-tight">{collection.name}</h3>
-              <p className="text-cocoa mt-1 mb-4 text-lg italic">{collection.tagline}</p>
+              <p className="text-cocoa mt-1 mb-4 text-left text-lg italic">{collection.tagline}</p>
               <MenuList
                 compact
                 items={collection.flavours.map((name) => ({
@@ -135,7 +135,6 @@ export function GlassTowerMenu({ ownPage }: MenuProps) {
       }
       lead="A centrepiece for weddings and engagements, layered in martini glasses and built into a tiered tower."
       picture={dessertPictures.glassTower}
-      upright
     >
       <MenuList
         compact
