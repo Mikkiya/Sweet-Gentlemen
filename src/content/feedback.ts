@@ -15,6 +15,8 @@ export type Feedback = {
   quote?: string;
   /** e.g. "Nethmi & Kavin" */
   name?: string;
+  /** Stars out of 5, only if the guest gave a rating */
+  rating?: 1 | 2 | 3 | 4 | 5;
   /** e.g. "Wedding, Colombo" */
   event?: string;
 };

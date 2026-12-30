@@ -4,6 +4,8 @@ import { productCategories } from "@/content/products";
 import { HomeContact } from "@/components/home/HomeContact";
 import { HomeFooter } from "@/components/home/HomeFooter";
 import { HomeHeader } from "@/components/home/HomeHeader";
+import { DessertBar } from "@/components/menu/DessertBar";
+import { Drips } from "@/components/menu/Drips";
 import { MenuHero } from "@/components/menu/MenuHero";
 import { DeliveryNote, menuSections } from "@/components/menu/MenuSections";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -44,27 +46,17 @@ export default function MenuPage() {
               Our <em>menu</em>
             </>
           }
-        >
-          <nav aria-label="Desserts" className="max-w-[560px]">
-            <ul className="flex flex-wrap justify-center gap-x-5">
-              {jumpLinks.map((link) => (
-                <li key={link.id}>
-                  <a
-                    href={`#${link.id}`}
-                    className="label inline-block py-3 text-white! no-underline opacity-80 hover:opacity-100"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </MenuHero>
-        {productCategories.map((product) => {
-          const Section = menuSections[product.slug]!;
-          return <Section key={product.slug} />;
-        })}
-        <div className="text-plum bg-white px-5 pb-10 text-center">
+        />
+        {/* Holds the bar, so it leaves with the last dessert */}
+        <div>
+          <DessertBar links={jumpLinks} />
+          {productCategories.map((product) => {
+            const Section = menuSections[product.slug]!;
+            return <Section key={product.slug} />;
+          })}
+        </div>
+        <div className="text-plum relative bg-white px-5 pt-28 pb-16 text-center">
+          <Drips className="text-plum" />
           <DeliveryNote />
         </div>
         <HomeContact />

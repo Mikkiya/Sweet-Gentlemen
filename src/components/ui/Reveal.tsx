@@ -4,8 +4,10 @@ import { useEffect, useRef, type ElementType, type ReactNode } from "react";
 
 type RevealProps = {
   as?: ElementType;
-  /** "rise" moves the block, "stagger" moves its children in turn, "photo" settles its image */
-  variant?: "rise" | "stagger" | "photo";
+  /** "rise" moves the block, "stagger" moves its children in turn, "photo" settles its image,
+      "motto" brings in the About page's motto word by word, "intro" a home section's heading,
+      "side" a review card from its own side of the page */
+  variant?: "rise" | "stagger" | "photo" | "motto" | "intro" | "side";
   className?: string;
   children: ReactNode;
 };
@@ -30,11 +32,12 @@ export function Reveal({ as: Tag = "div", variant = "rise", className, children 
         el.dataset.state = "shown";
         observer.disconnect();
       },
-      { rootMargin: "0px 0px -8% 0px" },
+      // The motto waits until it is well up the screen, so its whole entrance is seen
+      { rootMargin: variant === "motto" ? "0px 0px -25% 0px" : "0px 0px -8% 0px" },
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [variant]);
 
   return (
     <Tag ref={ref} data-reveal={variant} className={className}>

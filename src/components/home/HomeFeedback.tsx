@@ -1,57 +1,94 @@
 import Image from "next/image";
+import { clsx } from "clsx";
 import { feedback, type Feedback } from "@/content/feedback";
-import { FeedbackCarousel } from "./FeedbackCarousel";
+import { Reveal } from "@/components/ui/Reveal";
+import background from "../../../public/images/home/feedback-background.jpg";
 import { SectionIntro } from "./SectionIntro";
 
+/** Guest reviews on see-through cards, stepping left and right down a softened photo. */
 export function HomeFeedback() {
   return (
     <section
       id="feedback"
-      className="border-t border-[var(--color-line)] bg-white px-5 py-16 sm:px-8 lg:py-28"
+      className="bg-plum relative isolate overflow-hidden px-5 py-20 text-white sm:px-8 lg:py-28"
     >
+      <div className="absolute inset-0 -z-10" aria-hidden="true">
+        {/* Slightly oversized, so the blur doesn't fade out at the section's edges */}
+        <Image
+          src={background}
+          alt=""
+          fill
+          sizes="(min-width: 768px) 100vw, 160vw"
+          className="scale-105 object-cover object-[50%_48%] blur-[3px]"
+        />
+        <div className="bg-plum/55 absolute inset-0" />
+        <div className="from-plum/70 absolute inset-x-0 top-0 h-80 bg-gradient-to-b to-transparent" />
+      </div>
+
       <SectionIntro
-        eyebrow="Kind words"
+        animated
+        eyebrow="Reviews"
         title={
           <>
-            From our <em>guests</em>
+            What our clients are <em>saying</em>
           </>
         }
       />
-      <FeedbackCarousel labels={feedback.map((_, index) => `Guest feedback ${index + 1}`)}>
-        {feedback.map((item) => (
-          <FeedbackCard key={item.photo.src} item={item} />
+      <ul className="mx-auto flex max-w-[920px] flex-col gap-14 pt-8 lg:gap-16">
+        {feedback.map((item, index) => (
+          <Reveal
+            as="li"
+            variant="side"
+            key={item.photo.src}
+            className={clsx("w-[88%] max-w-[540px]", index % 2 === 1 && "from-right self-end")}
+          >
+            <FeedbackCard item={item} />
+          </Reveal>
         ))}
-      </FeedbackCarousel>
+      </ul>
     </section>
   );
 }
 
-/** The event photo with the guest's words: below it on phones, beside it on wider screens. */
+/** The guest's words, with a round photo rising out of the top of the card. */
 function FeedbackCard({ item }: { item: Feedback }) {
+  const isSample = !item.quote;
+  const rating = item.rating ?? (isSample ? 5 : undefined);
   return (
-    <figure className="flex h-full flex-col md:flex-row">
-      <div className="relative aspect-[4/5] shrink-0 md:w-1/2">
-        <Image
-          src={item.photo}
-          alt={item.alt}
-          fill
-          sizes="(min-width: 768px) 360px, 80vw"
-          className="object-cover"
-        />
-      </div>
-      <div className="flex flex-1 flex-col items-center justify-center px-6 py-8 text-center md:px-10">
-        <blockquote>
-          <p className="text-plum text-center text-[22px] leading-snug italic lg:text-2xl">
-            {item.quote ? `“${item.quote}”` : "The guest’s own words will go here."}
-          </p>
-        </blockquote>
-        <figcaption className="mt-6">
-          <span className="block font-[family-name:var(--font-display)] text-lg">
+    <figure className="bg-plum/75 rounded-3xl px-5 pb-7 backdrop-blur-md sm:px-8 sm:pb-9">
+      <figcaption className="flex items-start gap-4 sm:gap-5">
+        <div className="relative -mt-8 size-24 shrink-0 overflow-hidden rounded-full sm:size-28">
+          <Image src={item.photo} alt={item.alt} fill sizes="224px" className="object-cover" />
+        </div>
+        <div className="min-w-0 pt-4 sm:pt-5">
+          <span className="block font-[family-name:var(--font-display)] text-xl leading-tight sm:text-2xl">
             {item.name ?? "Guest name"}
           </span>
-          <span className="micro text-cocoa mt-1 block">{item.event ?? "Event and place"}</span>
-        </figcaption>
-      </div>
+          {rating && (
+            <span
+              role="img"
+              aria-label={`${rating} out of 5 stars`}
+              className="mt-1 block text-lg leading-none tracking-wider text-[#f2b750]"
+            >
+              {Array.from({ length: rating }, (_, index) => (
+                <span
+                  key={index}
+                  className="star inline-block"
+                  style={{ "--i": index } as React.CSSProperties}
+                >
+                  ★
+                </span>
+              ))}
+            </span>
+          )}
+        </div>
+      </figcaption>
+      <blockquote className="mt-5">
+        <p className="text-lg leading-snug sm:text-xl">
+          {item.quote ?? "The guest’s own words will go here."}
+        </p>
+      </blockquote>
+      <p className="micro mt-4 opacity-85">{item.event ?? "Event and place"}</p>
     </figure>
   );
 }

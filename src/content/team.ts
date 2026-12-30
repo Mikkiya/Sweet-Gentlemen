@@ -2,6 +2,8 @@ export type TeamMember = {
   name: string;
   role: string;
   imageAlt: string;
+  /** Leave out until there is a portrait */
+  image?: string;
 };
 
 export const founderStory = {
@@ -15,7 +17,12 @@ export const founderStory = {
 };
 
 export const teamMembers: TeamMember[] = [
-  { name: "Rifath Mohamed", role: "Founder", imageAlt: "Portrait of Rifath Mohamed" },
+  {
+    name: "Rifath Mohamed",
+    role: "Founder",
+    imageAlt: "Portrait of Rifath Mohamed",
+    image: "/images/team/rifath-mohamed.jpg",
+  },
 ];
 
 export const values = [

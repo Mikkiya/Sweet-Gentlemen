@@ -16,9 +16,15 @@ export function AboutFounder() {
       <ul className="mx-auto flex max-w-[1040px] flex-wrap justify-center gap-8">
         {teamMembers.map((member) => (
           <li key={member.name} className="w-full max-w-[300px] text-center">
-            <PhotoSlot tone="dark" alt={member.imageAlt} className="aspect-[3/4] w-full" />
-            <h3 className="mt-4 text-[length:var(--text-h3)] leading-tight">{member.name}</h3>
-            <p className="label mt-2 opacity-85">{member.role}</p>
+            <PhotoSlot
+              tone="dark"
+              src={member.image}
+              alt={member.imageAlt}
+              className="aspect-[3/4] w-full"
+              imageClassName="object-cover object-top"
+              sizes="300px"
+            />
+            <h3 className="mt-4 text-center! text-[length:var(--text-h3)] leading-tight">{member.name}</h3>
           </li>
         ))}
       </ul>

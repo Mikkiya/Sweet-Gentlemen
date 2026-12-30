@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { founderStory } from "@/content/team";
 import fillingCup from "../../../public/images/home/filling-cup.webp";
+import { Reveal } from "@/components/ui/Reveal";
 import { PhotoSlot } from "./PhotoSlot";
 import { TiramisuReveal } from "./TiramisuReveal";
 
@@ -16,7 +17,7 @@ export function HomeStory() {
             sizes="(min-width: 768px) 50vw, 100vw"
           />
         </TiramisuReveal>
-        <div className="flex flex-col items-start gap-4">
+        <Reveal variant="stagger" className="flex flex-col items-start gap-4">
           <p className="eyebrow">Our story</p>
           <h2 className="text-[length:var(--text-h2)] leading-[1.15]">{founderStory.heading}</h2>
           {founderStory.paragraphs.slice(1).map((paragraph) => (
@@ -27,7 +28,7 @@ export function HomeStory() {
           <Link href="/about" className="label border-b border-current py-3 no-underline">
             Read our story
           </Link>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

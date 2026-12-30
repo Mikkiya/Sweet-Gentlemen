@@ -1,9 +1,18 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 
-test("home page renders hero and nav", async ({ page }) => {
+/** The home page keeps its header out of sight until the visitor scrolls. */
+async function scrollToRevealHeader(page: Page) {
+  await page.evaluate(() => window.scrollTo({ top: 200, behavior: "instant" }));
+}
+
+test("home page renders hero and nav", async ({ page, isMobile }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("sweet");
-  await expect(page.getByRole("link", { name: /book the cart/i }).first()).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Desserts, served by gentlemen");
+  await scrollToRevealHeader(page);
+  const nav = isMobile
+    ? page.getByRole("button", { name: "Open menu" })
+    : page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Packages" });
+  await expect(nav).toBeInViewport();
 });
 
 test("primary nav reaches every top-level page", async ({ page }) => {
@@ -43,8 +52,11 @@ test("contact form shows validation errors when empty", async ({ page }) => {
 test("mobile menu opens and closes", async ({ page, isMobile }) => {
   test.skip(!isMobile, "mobile-only menu");
   await page.goto("/");
+  await scrollToRevealHeader(page);
+  const menu = page.getByRole("navigation", { name: "Primary" });
+  await expect(menu).toBeHidden();
   await page.getByRole("button", { name: "Open menu" }).click();
-  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(menu.getByRole("link", { name: "Packages" })).toBeInViewport();
   await page.keyboard.press("Escape");
-  await expect(page.getByRole("dialog")).toBeHidden();
+  await expect(menu).toBeHidden();
 });

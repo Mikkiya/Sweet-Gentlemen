@@ -19,7 +19,8 @@ export function HomeHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const solid = scrolled && !open;
-  const hidden = usePathname() === "/" && !scrolled && !open;
+  const pathname = usePathname();
+  const hidden = pathname === "/" && !scrolled && !open;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -64,9 +65,22 @@ export function HomeHeader() {
               <Link
                 key={link.key}
                 href={link.href}
-                className="label py-3 text-current! no-underline hover:opacity-70"
+                aria-label={link.label}
+                aria-current={pathname === link.href ? "page" : undefined}
+                className="nav-link label py-3 text-current! no-underline"
               >
-                {link.label}
+                {/* Each letter rolls up in turn, with a kraft-coloured copy following it */}
+                <span aria-hidden="true" className="nav-link-text">
+                  {Array.from(link.label, (letter, index) => (
+                    <span
+                      key={index}
+                      data-letter={letter}
+                      style={{ "--i": index } as React.CSSProperties}
+                    >
+                      {letter}
+                    </span>
+                  ))}
+                </span>
               </Link>
             ))}
         </nav>

@@ -5,28 +5,22 @@ import { ScrollScene } from "./ScrollScene";
 // Top to bottom, as in the cup. Each layer runs a little under the one above it.
 const slice = ["#4a2a1a", "#f8ecd9", "#b98650", "#f3e2c8", "#8a5a36"];
 
-// Cocoa over cream: the lighter version for pages with many photos.
-const topping = slice.slice(0, 2);
-
 /** A slice of tiramisu whose layers slide apart, one by one, to uncover the photo. */
 export function TiramisuReveal({
-  light = false,
   className,
   children,
 }: {
-  light?: boolean;
   className?: string;
   children: ReactNode;
 }) {
-  const layers = light ? topping : slice;
   return (
     <ScrollScene
-      from={light ? 0.75 : 0.62}
-      to={light ? 0.3 : 0.08}
+      from={0.62}
+      to={0.08}
       className={clsx("tiramisu relative overflow-hidden", className)}
     >
       {children}
-      {layers.map((colour, index) => (
+      {slice.map((colour, index) => (
         <svg
           key={colour}
           aria-hidden="true"
@@ -37,9 +31,9 @@ export function TiramisuReveal({
             {
               "--i": index,
               "--side": index % 2 ? 1 : -1,
-              "--last": layers.length - 1,
-              top: `${(index * 100) / layers.length - 3}%`,
-              height: `${100 / layers.length + 14}%`,
+              "--last": slice.length - 1,
+              top: `${(index * 100) / slice.length - 3}%`,
+              height: `${100 / slice.length + 14}%`,
             } as React.CSSProperties
           }
         >

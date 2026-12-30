@@ -1,3 +1,4 @@
+import { dessertPictures, type DessertPicture } from "./dessert-pictures";
 import { glassTower, popsicleCollections } from "./menu";
 
 export type Package = {
@@ -6,6 +7,7 @@ export type Package = {
   guests: string;
   /** Flavours, or what comes with the package. */
   inclusions: string[];
+  picture: DessertPicture;
 };
 
 const anySize = "50 to 300 guests";
@@ -17,36 +19,48 @@ const anySize = "50 to 300 guests";
 export const packages: Package[] = [
   {
     slug: "tiramisu",
+    picture: dessertPictures.tiramisu,
     name: "Tiramisu",
     guests: anySize,
     inclusions: ["The Gentleman", "The Black Tie", "The Sweetheart"],
   },
   {
     slug: "cheesecake",
+    picture: dessertPictures.cheesecake,
     name: "Cheesecake",
     guests: anySize,
     inclusions: ["The Gentleman", "The Blush Gentleman", "The Blue Gentleman"],
   },
   {
     slug: "brownies-and-strawberry",
+    picture: dessertPictures.brownies,
     name: "Brownies & Strawberry",
     guests: anySize,
     inclusions: ["Fudgy brownie pieces", "Fresh strawberry chunks", "Chocolate or caramel dip"],
   },
   {
     slug: "kulfi",
+    picture: dessertPictures.kulfi,
     name: "Kulfi",
     guests: anySize,
     inclusions: ["Chocolate, Faluda, Kesar", "Kulfi Bar, Mango", "Pistachio, Kunafa"],
   },
   {
     slug: "popsicles",
+    picture: dessertPictures.popsicles,
     name: "Popsicles",
     guests: anySize,
     inclusions: popsicleCollections.map((collection) => `${collection.name} collection`),
   },
   {
     slug: "tiramisu-glass-tower",
+    // Cut out from the tower video's own footage, to match the other packages
+    picture: {
+      src: "/images/home/tiramisu-tower-cutout.jpg",
+      alt: dessertPictures.glassTower.alt,
+      frame: "bg-[#feeedc]",
+      fit: "object-contain",
+    },
     name: "Tiramisu Glass Tower",
     guests: `${glassTower.glasses} martini glasses`,
     inclusions: glassTower.includes,

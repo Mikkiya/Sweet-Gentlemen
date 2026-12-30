@@ -55,7 +55,7 @@ Flagged inline in the content files too (search for `PLACEHOLDER` / `DRAFT`):
   with real photos via `next/image` once supplied; the `alt` text on each placeholder is the
   actual caption to use.
 - **Logo** — rendered as styled text (`src/components/ui/Logo.tsx`) until the vector logo is
-  supplied; same for the generated favicon (`src/app/icon.tsx`).
+  supplied; the favicon (`src/app/favicon.ico`, `icon.png`, `apple-icon.png`) is the "S" cut from `logo.png`.
 - **Founder story, team, testimonials, milestones** (`src/content/team.ts`,
   `src/content/testimonials.ts`) — invented in the original mockup; replaced here with neutral
   placeholders, not real content.

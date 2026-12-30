@@ -1,6 +1,8 @@
 export type DessertPicture = {
   src?: string;
   alt: string;
+  /** A silent loop that plays over the picture */
+  video?: string;
   /** Frame colour, matched to the picture's own background so the two run together */
   frame?: string;
   /** How the picture sits in its frame */
@@ -40,6 +42,12 @@ export const dessertPictures = {
     src: "/images/home/popsicle.webp",
     alt: "Pink popsicle with strawberries and mint",
     frame: "bg-[#feeedc]",
+    fit: "object-contain",
+  },
+  glassTower: {
+    src: "/images/home/tiramisu-tower-poster.jpg",
+    video: "/videos/tiramisu-tower.mp4",
+    alt: "A tiered tower of tiramisu served in martini glasses",
     fit: "object-contain",
   },
 } satisfies Record<string, DessertPicture>;

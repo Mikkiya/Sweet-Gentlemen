@@ -31,7 +31,7 @@ export default function HomePage() {
         <SectionEdge kind="drizzle" className="text-cocoa" />
         <HomeMenu />
         <SectionEdge kind="doily" className="text-white" />
-        <HomePackages />
+        <HomePackages animated />
         <SectionEdge kind="dust" className="text-plum" />
         <HomeOccasions />
         <SectionEdge kind="plate" className="text-white" />

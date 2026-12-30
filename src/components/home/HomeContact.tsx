@@ -1,13 +1,36 @@
 import type { ReactNode } from "react";
 import { IconWhatsApp } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
+import { Reveal } from "@/components/ui/Reveal";
 import { site, whatsappLink } from "@/content/site";
 import { BowTie } from "./BowTie";
 
 const linkClass = "inline-block py-2 text-white! no-underline hover:opacity-70";
 
-/** `bowTie` adds the ribbon that ties itself; used on the home page only. */
+const detailsClass = "mx-auto mt-16 grid max-w-[860px] gap-8 sm:grid-cols-3";
+
+/** `bowTie` adds the ribbon that ties itself and brings the details in one by one; used on the home page only. */
 export function HomeContact({ bowTie = false }: { bowTie?: boolean }) {
+  const details = (
+    <>
+      <Detail label="Call">
+        {site.phones.map((phone) => (
+          <a key={phone} href={`tel:${phone.replace(/\s/g, "")}`} className={linkClass}>
+            {phone}
+          </a>
+        ))}
+      </Detail>
+      <Detail label="Email">
+        <a href={`mailto:${site.email}`} className={`${linkClass} break-all`}>
+          {site.email}
+        </a>
+      </Detail>
+      <Detail label="Serving">
+        <span className="max-w-[26ch] py-2">{site.serviceAreas.join(", ")}</span>
+      </Detail>
+    </>
+  );
+
   return (
     <section
       id="contact"
@@ -34,23 +57,13 @@ export function HomeContact({ bowTie = false }: { bowTie?: boolean }) {
         </a>
       </div>
 
-      <dl className="mx-auto mt-16 grid max-w-[860px] gap-8 sm:grid-cols-3">
-        <Detail label="Call">
-          {site.phones.map((phone) => (
-            <a key={phone} href={`tel:${phone.replace(/\s/g, "")}`} className={linkClass}>
-              {phone}
-            </a>
-          ))}
-        </Detail>
-        <Detail label="Email">
-          <a href={`mailto:${site.email}`} className={`${linkClass} break-all`}>
-            {site.email}
-          </a>
-        </Detail>
-        <Detail label="Serving">
-          <span className="max-w-[26ch] py-2">{site.serviceAreas.join(", ")}</span>
-        </Detail>
-      </dl>
+      {bowTie ? (
+        <Reveal as="dl" variant="stagger" className={detailsClass}>
+          {details}
+        </Reveal>
+      ) : (
+        <dl className={detailsClass}>{details}</dl>
+      )}
     </section>
   );
 }

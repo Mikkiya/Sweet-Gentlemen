@@ -1,3 +1,4 @@
+import { clsx } from "clsx";
 import { PhotoSlot } from "@/components/home/PhotoSlot";
 import { Button } from "@/components/ui/Button";
 import { packages } from "@/content/packages";
@@ -12,8 +13,10 @@ export function PackageList() {
           className="flex scroll-mt-20 flex-col border border-[var(--color-line)] text-center"
         >
           <PhotoSlot
-            alt={`${pkg.name} package`}
-            className="aspect-[4/3] w-full"
+            src={pkg.picture.src}
+            alt={pkg.picture.alt}
+            className={clsx("aspect-[4/3] w-full", pkg.picture.frame)}
+            imageClassName={pkg.picture.fit}
             sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
           />
           <div className="flex flex-1 flex-col items-center gap-3 p-6">

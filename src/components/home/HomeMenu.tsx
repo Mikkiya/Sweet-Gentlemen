@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { clsx } from "clsx";
 import { dessertPictures, type DessertPicture } from "@/content/dessert-pictures";
@@ -46,6 +46,10 @@ const pictures: Record<string, (DessertPicture & Partial<Slide>)[]> = {
       ...dessertPictures.brownies,
     },
   ],
+  // An upright photo, so it gets a frame to make it the same size as the others
+  "tiramisu-glass-tower": [
+    { videoFills: true, frame: "bg-[#f7e3ce]", ...dessertPictures.glassTower },
+  ],
   // One page on the menu, but a picture each, so they take a turn each here
   "kulfi-and-popsicles": [
     { name: "Kulfi", video: "/videos/kulfi.mp4", ...dessertPictures.kulfi },
@@ -57,87 +61,89 @@ const slides: Slide[] = productCategories.flatMap(({ slug, name }) =>
   (pictures[slug] ?? [{ alt: name }]).map((picture) => ({ slug, name, ...picture })),
 );
 const count = slides.length;
-// How much scrolling each dessert gets before the next one takes its place.
-const STEP_SVH = 90;
 
-/** The screen holds still while scrolling moves through the desserts one by one. */
+// Phones swipe, so the arrows are only for wider screens.
+const arrowClass =
+  "text-plum hidden h-11 w-11 items-center justify-center transition-opacity disabled:opacity-25 sm:flex";
+
+/** One dessert in the middle with its neighbours peeking in; swipe, arrows or lines. */
 export function HomeMenu() {
-  const section = useRef<HTMLElement>(null);
+  const track = useRef<HTMLUListElement>(null);
   const [active, setActive] = useState(0);
+  // Where the buttons are sliding to, until it gets there, so quick taps add up.
+  const target = useRef<number | null>(null);
 
-  useEffect(() => {
-    const onScroll = () => {
-      const el = section.current;
-      const pinned = el?.firstElementChild;
-      if (!el || !pinned) return;
-      const track = el.offsetHeight - pinned.clientHeight;
-      const progress = -el.getBoundingClientRect().top / track;
-      setActive(Math.min(count - 1, Math.max(0, Math.floor(progress * count))));
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
+  function goTo(index: number) {
+    const list = track.current;
+    const slide = list?.children[index] as HTMLElement | undefined;
+    if (!list || !slide) return;
+    target.current = index;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    list.scrollTo({
+      left: slide.offsetLeft - (list.clientWidth - slide.clientWidth) / 2,
+      behavior: reduced ? "auto" : "smooth",
+    });
+  }
 
-  // Tabbing to a hidden dessert scrolls to its step, so what has focus is on screen.
-  function show(index: number) {
-    const el = section.current;
-    const pinned = el?.firstElementChild;
-    if (!el || !pinned || index === active) return;
-    const track = el.offsetHeight - pinned.clientHeight;
-    const top = el.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: top + (track * (index + 0.5)) / count });
+  function step(by: number) {
+    goTo((target.current ?? active) + by);
+  }
+
+  function clearTarget() {
+    target.current = null;
+  }
+
+  // Follows swipes as well as buttons: the dessert nearest the middle is the current one.
+  function onScroll() {
+    const list = track.current;
+    if (!list) return;
+    const middle = list.scrollLeft + list.clientWidth / 2;
+    const distances = Array.from(list.children as HTMLCollectionOf<HTMLElement>, (slide) =>
+      Math.abs(slide.offsetLeft + slide.clientWidth / 2 - middle),
+    );
+    const nearest = distances.indexOf(Math.min(...distances));
+    if (nearest === target.current) clearTarget();
+    setActive(nearest);
   }
 
   return (
-    <section
-      id="menu"
-      ref={section}
-      className="bg-blush"
-      style={{ height: `${100 + count * STEP_SVH}svh` }}
-    >
-      <div className="sticky top-0 flex h-svh flex-col px-5 pt-20 pb-24 sm:px-8 lg:pt-28 lg:pb-16">
-        <div className="[&>div]:mb-5">
-          <SectionIntro
-            eyebrow="The Sweet Collection"
-            title={
-              <>
-                Handcrafted, made for <em>moments</em>
-              </>
-            }
-          />
-        </div>
+    <section id="menu" className="bg-blush py-20 lg:py-28">
+      <div className="px-5 sm:px-8">
+        <SectionIntro
+          animated
+          eyebrow="The Sweet Collection"
+          title={
+            <>
+              Handcrafted, made for <em>moments</em>
+            </>
+          }
+        />
+      </div>
 
-        <ul className="relative mx-auto min-h-0 w-full max-w-[640px] flex-1">
+      <div role="group" aria-roledescription="carousel" aria-label="Our desserts">
+        <ul
+          ref={track}
+          onScroll={onScroll}
+          onPointerDown={clearTarget}
+          onWheel={clearTarget}
+          className="relative flex snap-x snap-mandatory [scrollbar-width:none] gap-4 overflow-x-auto px-[calc(50%-var(--slide)/2)] py-1 [--slide:min(80vw,640px)] sm:gap-6 [&::-webkit-scrollbar]:hidden"
+        >
           {slides.map((slide, index) => (
             <li
               key={slide.name}
               className={clsx(
-                "absolute inset-0 transition-[opacity,translate,scale] ease-[var(--ease-out-soft)]",
-                index === active && "opacity-100 delay-[400ms] duration-[900ms]",
-                // Past desserts leave upwards; the ones to come wait below.
-                index < active &&
-                  "pointer-events-none -translate-y-10 scale-95 opacity-0 duration-[400ms]",
-                index > active &&
-                  "pointer-events-none translate-y-10 scale-95 opacity-0 duration-[400ms]",
+                "w-[var(--slide)] shrink-0 snap-center transition-opacity duration-500",
+                index !== active && "opacity-50",
               )}
             >
-              <Link
-                href={`/menu/${slide.slug}`}
-                onFocus={() => show(index)}
-                className="flex h-full flex-col text-center no-underline"
-              >
+              <Link href={`/menu/${slide.slug}`} className="block text-center no-underline">
                 <PhotoSlot
                   src={slide.src}
                   tallSrc={slide.tallSrc}
                   alt={slide.alt}
-                  className={clsx("min-h-0 w-full flex-1", slide.frame)}
+                  className={clsx("aspect-[4/5] w-full rounded-2xl sm:aspect-[4/3]", slide.frame)}
                   imageClassName={slide.fit}
-                  sizes="(min-width: 672px) 640px, 100vw"
+                  sizes="(min-width: 800px) 640px, 80vw"
                 >
                   {slide.video && (
                     <LoopingVideo
@@ -166,17 +172,44 @@ export function HomeMenu() {
           ))}
         </ul>
 
-        {/* Shows how far through the desserts you are */}
-        <div className="mt-5 flex justify-center gap-2" aria-hidden="true">
-          {slides.map((slide, index) => (
-            <span
-              key={slide.name}
-              className={clsx(
-                "bg-plum h-1 rounded-full transition-[width,opacity] duration-500",
-                index === active ? "w-8" : "w-3 opacity-25",
-              )}
-            />
-          ))}
+        <div className="mt-3 flex items-center justify-center gap-3">
+          <button
+            type="button"
+            aria-label="Previous dessert"
+            disabled={active === 0}
+            onClick={() => step(-1)}
+            className={arrowClass}
+          >
+            <span aria-hidden="true">←</span>
+          </button>
+          <div className="flex">
+            {slides.map((slide, index) => (
+              <button
+                key={slide.name}
+                type="button"
+                aria-label={`Show ${slide.name}`}
+                aria-current={index === active}
+                onClick={() => goTo(index)}
+                className="flex h-11 min-w-6 items-center justify-center px-1"
+              >
+                <span
+                  className={clsx(
+                    "bg-plum h-0.5 rounded-full transition-[width,opacity] duration-500",
+                    index === active ? "w-8" : "w-4 opacity-25",
+                  )}
+                />
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            aria-label="Next dessert"
+            disabled={active === count - 1}
+            onClick={() => step(1)}
+            className={arrowClass}
+          >
+            <span aria-hidden="true">→</span>
+          </button>
         </div>
       </div>
     </section>

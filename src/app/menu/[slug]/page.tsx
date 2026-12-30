@@ -7,7 +7,8 @@ import { HomeFooter } from "@/components/home/HomeFooter";
 import { HomeHeader } from "@/components/home/HomeHeader";
 import { MenuHero } from "@/components/menu/MenuHero";
 import { menuSections } from "@/components/menu/MenuSections";
-import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema } from "@/components/seo/schema";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -37,16 +38,16 @@ export default async function MenuDetailPage({ params }: Props) {
     <>
       <HomeHeader />
       <main id="main">
+        {/* For search results only; nothing shows on the page */}
+        <JsonLd
+          data={breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Menu", path: "/menu" },
+            { name: product.name, path: `/menu/${product.slug}` },
+          ])}
+        />
         <MenuHero title={product.name} />
-        <div className="bg-white px-5 py-3 sm:px-8">
-          <Breadcrumbs
-            items={[
-              { name: "Menu", path: "/menu" },
-              { name: product.name, path: `/menu/${product.slug}` },
-            ]}
-          />
-        </div>
-        <Section />
+        <Section ownPage />
         <HomeContact />
       </main>
       <HomeFooter />

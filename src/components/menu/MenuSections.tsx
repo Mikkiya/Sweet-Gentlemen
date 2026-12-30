@@ -7,16 +7,20 @@ import {
   popsicleCollections,
   recommendedPopsicles,
 } from "@/content/menu";
-import { Flavours, MenuSection } from "./MenuSection";
+import { MenuList } from "./MenuList";
+import { MenuSection } from "./MenuSection";
+
+/** `ownPage`: on the dessert's own page, whose title already gives the name */
+type MenuProps = { ownPage?: boolean };
 
 const product = (slug: string) => getProductBySlug(slug)!;
 
-export function TiramisuMenu() {
+export function TiramisuMenu({ ownPage }: MenuProps) {
   return (
     <MenuSection
       id="tiramisu"
       eyebrow="Our signature dessert"
-      title="Tiramisu"
+      title={ownPage ? undefined : "Tiramisu"}
       lead="Made with the finest ingredients for an unforgettable taste."
       // The frame is wide here, so on bigger screens it moves down to the tiramisu itself
       picture={{
@@ -24,40 +28,45 @@ export function TiramisuMenu() {
         fit: "object-cover object-[25%_42%] md:object-[25%_67%]",
       }}
     >
-      <Flavours items={product("tiramisu").flavours} />
+      <MenuList className="mx-auto max-w-[720px]" items={product("tiramisu").flavours} />
     </MenuSection>
   );
 }
 
-export function CheesecakeMenu() {
+export function CheesecakeMenu({ ownPage }: MenuProps) {
   return (
     <MenuSection
       id="cheesecake"
       tone="dark"
       eyebrow="Creamy and balanced"
-      title="Cheesecake"
+      title={ownPage ? undefined : "Cheesecake"}
       lead="Deliciously creamy, perfectly balanced and made with the finest ingredients."
       picture={dessertPictures.cheesecake}
     >
-      <Flavours items={product("cheesecake").flavours} />
+      <MenuList className="mx-auto max-w-[720px]" items={product("cheesecake").flavours} />
     </MenuSection>
   );
 }
 
-export function BrownieMenu() {
+export function BrownieMenu({ ownPage }: MenuProps) {
   return (
     <MenuSection
       id="brownies-and-strawberry"
       eyebrow="Rich, fudgy and fresh"
       title={
-        <>
-          Brownies <em>&amp;</em> Strawberry
-        </>
+        ownPage ? undefined : (
+          <>
+            Brownies <em>&amp;</em> Strawberry
+          </>
+        )
       }
       lead="Fudgy brownie pieces and fresh strawberry chunks, with your choice of chocolate or caramel dip."
       picture={dessertPictures.brownies}
     >
-      <Flavours items={product("brownies-and-strawberry").flavours} />
+      <MenuList
+        className="mx-auto max-w-[720px]"
+        items={product("brownies-and-strawberry").flavours}
+      />
     </MenuSection>
   );
 }
@@ -76,13 +85,11 @@ export function KulfiAndPopsicleMenu() {
         lead="Rich, creamy kulfi in seven flavours."
         picture={dessertPictures.kulfi}
       >
-        <ul className="mx-auto mb-10 grid max-w-[520px] grid-cols-2 gap-x-4 gap-y-3 text-center">
-          {kulfi.map((item) => (
-            <li key={item.name} className="last:col-span-2">
-              {item.name}
-            </li>
-          ))}
-        </ul>
+        <MenuList
+          compact
+          items={kulfi}
+          className="mx-auto max-w-[720px] sm:grid sm:grid-cols-2 sm:gap-x-12"
+        />
       </MenuSection>
 
       <MenuSection
@@ -92,22 +99,19 @@ export function KulfiAndPopsicleMenu() {
         lead="Four collections of vibrant, refreshing flavours."
         picture={dessertPictures.popsicles}
       >
-        <div className="mx-auto mb-10 grid max-w-[720px] gap-8 text-center sm:grid-cols-2">
+        <div className="mx-auto grid max-w-[860px] gap-x-14 gap-y-12 md:grid-cols-2">
           {popsicleCollections.map((collection) => (
             <div key={collection.name}>
-              <h3 className="text-[length:var(--text-h3)] leading-tight">{collection.name}</h3>
-              <p className="text-cocoa mt-1 italic">{collection.tagline}</p>
-              <ul className="mt-3 flex flex-col gap-1.5">
-                {collection.flavours.map((name) => (
-                  <li key={name}>
-                    {name}
-                    {notes.get(name) && <span className="text-cocoa"> · {notes.get(name)}</span>}
-                    {recommendedPopsicles.includes(name) && (
-                      <span className="micro ml-2 whitespace-nowrap">★ Recommended</span>
-                    )}
-                  </li>
-                ))}
-              </ul>
+              <h3 className="text-2xl leading-tight">{collection.name}</h3>
+              <p className="text-cocoa mt-1 mb-4 text-lg italic">{collection.tagline}</p>
+              <MenuList
+                compact
+                items={collection.flavours.map((name) => ({
+                  name,
+                  note: notes.get(name),
+                  recommended: recommendedPopsicles.includes(name),
+                }))}
+              />
             </div>
           ))}
         </div>
@@ -116,31 +120,34 @@ export function KulfiAndPopsicleMenu() {
   );
 }
 
-export function GlassTowerMenu() {
+export function GlassTowerMenu({ ownPage }: MenuProps) {
   return (
     <MenuSection
       id="tiramisu-glass-tower"
       tone="dark"
       eyebrow={`${glassTower.glasses} martini glasses`}
       title={
-        <>
-          Tiramisu <em>Glass Tower</em>
-        </>
+        ownPage ? undefined : (
+          <>
+            Tiramisu <em>Glass Tower</em>
+          </>
+        )
       }
       lead="A centrepiece for weddings and engagements, layered in martini glasses and built into a tiered tower."
-      picture={{ alt: product("tiramisu-glass-tower").imageAlt }}
+      picture={dessertPictures.glassTower}
+      upright
     >
-      <ul className="mx-auto flex max-w-[520px] flex-col gap-2 text-center">
-        {glassTower.includes.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
+      <MenuList
+        compact
+        items={glassTower.includes.map((name) => ({ name }))}
+        className="mx-auto max-w-[520px]"
+      />
     </MenuSection>
   );
 }
 
 /** Used on the menu page and on each dessert's own page. */
-export const menuSections: Record<string, () => React.JSX.Element> = {
+export const menuSections: Record<string, (props: MenuProps) => React.JSX.Element> = {
   tiramisu: TiramisuMenu,
   cheesecake: CheesecakeMenu,
   "brownies-and-strawberry": BrownieMenu,
@@ -150,7 +157,7 @@ export const menuSections: Record<string, () => React.JSX.Element> = {
 
 export function DeliveryNote() {
   return (
-    <p className="mx-auto max-w-[44ch] text-[15px] italic opacity-85">
+    <p className="mx-auto max-w-[44ch] text-lg">
       {deliveryNote}{" "}
       <Link href="/terms" className="text-current! underline">
         Terms apply

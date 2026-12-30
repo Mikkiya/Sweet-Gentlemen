@@ -13,10 +13,9 @@ import { HomePackages } from "@/components/home/HomePackages";
 import { PhotoSlot } from "@/components/home/PhotoSlot";
 import { ScrollScene } from "@/components/home/ScrollScene";
 import { SectionIntro } from "@/components/home/SectionIntro";
-import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { MenuHero } from "@/components/menu/MenuHero";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { serviceSchema, faqSchema } from "@/components/seo/schema";
+import { breadcrumbSchema, faqSchema, serviceSchema } from "@/components/seo/schema";
 import { Button } from "@/components/ui/Button";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -54,6 +53,13 @@ export default async function EventPage({ params }: Props) {
           })}
         />
         <JsonLd data={faqSchema(generalFaqs)} />
+        {/* For search results only; nothing shows on the page */}
+        <JsonLd
+          data={breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: event.name, path: `/events/${event.slug}` },
+          ])}
+        />
 
         <MenuHero title={event.heroHeadline}>
           <p className="eyebrow">{event.name}</p>
@@ -61,12 +67,13 @@ export default async function EventPage({ params }: Props) {
 
         <section className="text-plum bg-white px-5 py-12 sm:px-8 lg:py-24">
           <div className="mx-auto max-w-[1040px]">
-            <Breadcrumbs items={[{ name: event.name, path: `/events/${event.slug}` }]} />
-            <div className="mt-6 grid gap-10 md:grid-cols-2 md:items-center md:gap-16">
+            <div className="grid gap-10 md:grid-cols-2 md:items-center md:gap-16">
               <PhotoSlot
+                src={event.image}
                 alt={event.imageAlt}
                 className="aspect-[4/5] w-full"
                 sizes="(min-width: 768px) 50vw, 100vw"
+                priority
               />
               <div className="flex flex-col items-start gap-6">
                 <p className="text-[length:var(--text-lead)]">{event.intro}</p>

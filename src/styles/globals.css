@@ -483,6 +483,106 @@ footer p {
   }
 }
 
+/* About page motto (HomePromise). Each word rises from behind its own baseline, gold at
+   first and darkening as it lands; the name and its two lines follow. */
+.motto-word {
+  display: inline-block;
+  clip-path: inset(0 -0.3em); /* open at the sides, for the overhang of the italics */
+}
+
+.motto-word > span {
+  display: inline-block;
+}
+
+.motto-line {
+  width: clamp(2.5rem, 8vw, 6rem);
+  height: 1px;
+  background: var(--color-kraft);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal="motto"][data-state="shown"] .motto-word > span {
+    transition:
+      translate 1100ms var(--ease-out-soft) calc(var(--i) * 130ms),
+      rotate 1100ms var(--ease-out-soft) calc(var(--i) * 130ms),
+      color 1200ms ease-in-out calc(var(--i) * 130ms + 450ms);
+  }
+
+  [data-reveal="motto"][data-state="shown"] .motto-name {
+    transition:
+      opacity 1000ms ease-out 1100ms,
+      letter-spacing 1400ms var(--ease-out-soft) 1100ms;
+  }
+
+  [data-reveal="motto"][data-state="shown"] .motto-line {
+    transition: scale 1300ms var(--ease-out-soft) 1300ms;
+  }
+
+  [data-reveal="motto"][data-state="hidden"] .motto-word > span {
+    color: var(--color-kraft);
+    translate: 0 110%;
+    rotate: 4deg;
+  }
+
+  [data-reveal="motto"][data-state="hidden"] .motto-name {
+    opacity: 0;
+    letter-spacing: 0.4em;
+  }
+
+  [data-reveal="motto"][data-state="hidden"] .motto-line {
+    scale: 0 1;
+  }
+}
+
+/* Desktop header links: the letters roll over to kraft one after another while a thin
+   line opens out from the middle. The line stays under the current page. */
+.nav-link {
+  position: relative;
+}
+
+.nav-link-text {
+  display: flex;
+  overflow: hidden;
+  line-height: 1.6;
+}
+
+.nav-link-text > span {
+  position: relative;
+  transition: translate 450ms var(--ease-out-soft);
+}
+
+.nav-link-text > span::after {
+  content: attr(data-letter);
+  position: absolute;
+  top: 100%;
+  left: 0;
+  color: var(--color-kraft);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0.2em 7px 0; /* leaves out the space after the last letter */
+  height: 1px;
+  background: var(--color-kraft);
+  scale: 0 1;
+  transition: scale 450ms var(--ease-out-soft);
+}
+
+.nav-link:is(:hover, :focus-visible) .nav-link-text > span {
+  translate: 0 -100%;
+}
+
+.nav-link:is(:hover, :focus-visible, [aria-current="page"])::after {
+  scale: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-link-text > span {
+    transition-delay: calc(var(--i) * 25ms);
+  }
+}
+
 /* Moving between pages (PageTransition): the new page rises behind a curved edge while
    the old one drifts up and dims. The header has its own name, so it stays put on top. */
 ::view-transition-old(root),
@@ -568,4 +668,174 @@ footer p {
     scale 350ms ease-out,
     opacity 350ms ease-out,
     translate 350ms ease-out;
+}
+
+/* Home packages: each row's line draws across while its name slides in and the arrow
+   travels ahead of it. A new row starts for every ninth of the scroll. */
+.package-row {
+  --t: clamp(0, (var(--p, 1) * 9 - var(--i)) / 2.5, 1);
+  --left: calc((1 - var(--t)) * (1 - var(--t)));
+}
+
+/* Tabbing to a row shows it, wherever the page is scrolled */
+.package-row:focus-within {
+  --t: 1;
+}
+
+.package-line {
+  transform-origin: left;
+  scale: var(--t) 1;
+}
+
+.package-name {
+  opacity: var(--t);
+  translate: calc(var(--left) * -32px) 0;
+}
+
+.package-arrow {
+  opacity: var(--t);
+  translate: calc(var(--left) * -160px) 0;
+}
+
+.package-line,
+.package-name,
+.package-arrow {
+  transition:
+    scale 350ms ease-out,
+    translate 350ms ease-out,
+    opacity 350ms ease-out;
+}
+
+/* Home section headings and review cards, driven by <Reveal> */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal="intro"][data-state="shown"] {
+    .intro-rule {
+      transition: scale 900ms var(--ease-out-soft) 150ms;
+    }
+
+    h2 {
+      transition:
+        clip-path 1000ms var(--ease-out-soft),
+        translate 1000ms var(--ease-out-soft);
+      clip-path: inset(-0.3em);
+    }
+
+    h2 + p {
+      transition: opacity 800ms ease-out 350ms;
+    }
+  }
+
+  [data-reveal="intro"][data-state="hidden"] {
+    .intro-rule {
+      scale: 0 1;
+    }
+
+    h2 {
+      clip-path: inset(-0.3em -0.3em 100%);
+      translate: 0 70%;
+    }
+
+    h2 + p {
+      opacity: 0;
+    }
+  }
+
+  [data-reveal="side"][data-state="shown"] {
+    transition:
+      opacity 700ms ease-out,
+      translate 1000ms var(--ease-out-soft),
+      rotate 1000ms var(--ease-out-soft);
+
+    .star {
+      transition:
+        opacity 300ms ease-out,
+        scale 500ms var(--ease-out-soft);
+      transition-delay: calc(450ms + var(--i) * 90ms);
+    }
+  }
+
+  [data-reveal="side"][data-state="hidden"] {
+    --side: -1;
+    opacity: 0;
+    translate: calc(var(--side) * 56px) 24px;
+    rotate: calc(var(--side) * 2deg);
+
+    &.from-right {
+      --side: 1;
+    }
+
+    .star {
+      opacity: 0;
+      scale: 0.3;
+    }
+  }
+}
+
+/* Menu pages. All driven by <ScrollScene>; no --p means finished. */
+
+/* Drips from the section above, each starting a little after the last */
+.drip {
+  --t: clamp(0, var(--p, 1) * 2.2 - var(--i) * 0.16, 1);
+  transform-origin: top;
+  scale: 1 var(--t);
+  transition: scale 500ms ease-out;
+}
+
+/* On a dessert's own page a dark section follows the dark opening band: nothing to drip */
+:not(section) + .menu-dark > .drips {
+  display: none;
+}
+
+/* The title appears from left to right behind a soft edge, like cocoa through a sieve,
+   while the rules beside the label open out */
+.sifted h2 {
+  mask: linear-gradient(100deg, #000 40%, transparent 60%) 0 0 / 260% 100% no-repeat;
+  mask-position: calc((1 - var(--p, 1)) * 100%) 0;
+  transition: mask-position 400ms ease-out;
+}
+
+.sifted .intro-rule {
+  scale: var(--p, 1) 1;
+  transition: scale 400ms ease-out;
+}
+
+.sifted .eyebrow {
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+}
+
+.sifted h2 {
+  font-size: clamp(2.125rem, 1.8rem + 1.4vw, 3rem);
+  padding-block: 0.1em; /* the mask would cut off the tails of letters */
+}
+
+.sifted h2 + p {
+  font-size: 1.25rem;
+}
+
+/* Each row hangs from its top line and folds down flat */
+.menu-list > li {
+  --t: clamp(0, (var(--p, 1) * (var(--rows) + 1.5) - var(--i)) / 2.5, 1);
+  --fold: calc((1 - var(--t)) * (1 - var(--t)));
+  transform: perspective(600px) rotateX(calc(var(--fold) * -88deg));
+  transform-origin: top;
+  opacity: calc(var(--t) * 2.5);
+  transition:
+    transform 350ms ease-out,
+    opacity 350ms ease-out;
+}
+
+/* Lists read from the left, not justified like running text */
+.menu-list > li,
+.menu-list p {
+  text-align: left;
+  hyphens: manual;
+}
+
+.menu-section .menu-note {
+  color: var(--color-cocoa);
+}
+
+.menu-dark .menu-note {
+  color: var(--color-mist);
 }
