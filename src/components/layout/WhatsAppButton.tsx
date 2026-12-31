@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { clsx } from "clsx";
 import { usePathname } from "next/navigation";
 import { site, whatsappLink } from "@/content/site";
+import { surprise } from "@/content/surprise";
 import { IconWhatsApp } from "@/components/icons";
 
 /** On the home page it waits until the hero has scrolled out from behind it. */
@@ -18,7 +19,7 @@ export function WhatsAppButton() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
 
-  if (pathname === "/contact") return null;
+  if (pathname === "/contact" || pathname === surprise.path) return null;
 
   const hidden = pathname === "/" && !pastHero;
   const message = `Hi Sweet Gentlemen! I'd like to ask about your dessert cart for an event. (via ${site.url}${pathname})`;

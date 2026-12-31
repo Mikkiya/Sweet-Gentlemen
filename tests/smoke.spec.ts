@@ -134,3 +134,13 @@ test("mobile menu opens and closes", async ({ page, isMobile }) => {
   await page.keyboard.press("Escape");
   await expect(menu).toBeHidden();
 });
+
+test("hidden surprise page lifts its dome and opens the website", async ({ page }) => {
+  await page.goto("/for-you");
+  await expect(page.locator("meta[name='robots']")).toHaveAttribute("content", /noindex/);
+  await expect(page.getByLabel("Chat with us on WhatsApp")).toHaveCount(0);
+  await page.getByRole("button", { name: "Lift the dome" }).click();
+  await page.getByRole("button", { name: "See it" }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Desserts, served by gentlemen");
+});
