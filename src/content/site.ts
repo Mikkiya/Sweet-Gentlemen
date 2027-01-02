@@ -9,6 +9,11 @@ export const site = {
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "94768892465",
   instagramHandle: "@sweet_gentlemen",
   instagramUrl: "https://www.instagram.com/sweet_gentlemen",
+  /** Shown when a link to the site is shared, 1200×630 */
+  shareImage: "/og/home.jpg",
+  shareImageAlt: "The Sweet Gentlemen logo embroidered on a server's apron",
+  /** Set to true to show the email address on the site again, once its inbox works */
+  showEmail: false,
   email: process.env.ENQUIRY_TO_EMAIL || "hello@sweetgentlemen.lk",
   serviceAreas: ["Colombo", "Gampaha", "Kalutara", "Kandy", "Galle"],
   foundedYear: 2026,

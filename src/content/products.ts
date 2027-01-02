@@ -6,6 +6,8 @@ export type Flavour = {
 export type ProductCategory = {
   slug: string;
   name: string;
+  /** Browser tab and search result title; the brand name is added after it */
+  seoTitle: string;
   tagline: string;
   description: string;
   perfectFor: string[];
@@ -22,6 +24,7 @@ export type ProductCategory = {
 export const productCategories: ProductCategory[] = [
   {
     slug: "tiramisu",
+    seoTitle: "Tiramisu Catering in Colombo",
     name: "Tiramisu",
     tagline: "Our signature dessert",
     description:
@@ -46,6 +49,7 @@ export const productCategories: ProductCategory[] = [
   },
   {
     slug: "cheesecake",
+    seoTitle: "Cheesecake Catering in Colombo",
     name: "Cheesecake",
     tagline: "Creamy · Balanced · Elegant",
     description:
@@ -67,6 +71,7 @@ export const productCategories: ProductCategory[] = [
   },
   {
     slug: "brownies-and-strawberry",
+    seoTitle: "Brownie & Strawberry Dessert Catering in Colombo",
     name: "Brownies & Strawberry",
     tagline: "A perfect harmony of rich, fudgy and fresh",
     description:
@@ -81,6 +86,7 @@ export const productCategories: ProductCategory[] = [
   },
   {
     slug: "kulfi-and-popsicles",
+    seoTitle: "Kulfi & Popsicle Catering in Colombo",
     name: "Kulfi & Popsicles",
     tagline: "Naturally crafted. Simply irresistible.",
     description:
@@ -112,6 +118,7 @@ export const productCategories: ProductCategory[] = [
   },
   {
     slug: "tiramisu-glass-tower",
+    seoTitle: "Tiramisu Glass Tower for Weddings in Colombo",
     name: "Tiramisu Glass Tower",
     tagline: "Martini glasses · Ideal for weddings",
     description:

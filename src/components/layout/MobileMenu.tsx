@@ -96,7 +96,7 @@ export function MobileMenuToggle({ dark = false }: { dark?: boolean }) {
               Book the cart
             </Button>
             <div className="micro text-cocoa flex flex-col gap-2 sm:flex-row sm:justify-between">
-              <span>{site.email}</span>
+              <span>{site.showEmail ? site.email : site.phones[0]}</span>
               <span>Instagram · {site.instagramHandle}</span>
             </div>
           </div>

@@ -1,20 +1,17 @@
 import type { StaticImageData } from "next/image";
-import cupHandoff from "../../public/images/home/cup-handoff.jpg";
-import labelledCupTray from "../../public/images/home/labelled-cup-tray.jpg";
-import namedCup from "../../public/images/home/named-cup.jpg";
+import scoopingClose from "../../public/images/home/scooping-close.jpg";
 
 /**
- * Guest feedback: a photo of the event with the guest's own words.
- * Only add real quotes, shared with the guest's permission. Without a `quote`, the card
- * shows sample wording that says it is a placeholder.
+ * Guest feedback: a photo with the guest's own words.
+ * Only add real quotes, shared with the guest's permission.
  */
 export type Feedback = {
   photo: StaticImageData;
   /** Describes the photo for people who can't see it */
   alt: string;
-  quote?: string;
+  quote: string;
   /** e.g. "Nethmi & Kavin" */
-  name?: string;
+  name: string;
   /** Stars out of 5, only if the guest gave a rating */
   rating?: 1 | 2 | 3 | 4 | 5;
   /** e.g. "Wedding, Colombo" */
@@ -22,7 +19,11 @@ export type Feedback = {
 };
 
 export const feedback: Feedback[] = [
-  { photo: cupHandoff, alt: "A dessert cup handed to the groom" },
-  { photo: namedCup, alt: "A cup of tiramisu labelled with the couple's names" },
-  { photo: labelledCupTray, alt: "A labelled cup above the trays of tiramisu" },
+  {
+    photo: scoopingClose,
+    alt: "Tiramisu being scooped into a cup",
+    name: "Hasara Jayakody",
+    quote:
+      "Thank you so much for making our day so special! The tiramisu was absolutely delicious and the popsicle cart was a huge hit with everyone. A special shoutout to your amazing staff… they were so friendly and professional. From placing the order right up to the event day the entire process was smooth and well organized. Truly wonderful service! You guys nailed it!",
+  },
 ];

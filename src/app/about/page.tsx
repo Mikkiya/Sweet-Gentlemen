@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
-import { site } from "@/content/site";
 import { AboutFounder } from "@/components/about/AboutFounder";
 import { AboutHero } from "@/components/about/AboutHero";
 import { AboutKitchen } from "@/components/about/AboutKitchen";
@@ -13,7 +12,7 @@ import { HomeHeader } from "@/components/home/HomeHeader";
 import { HomePromise } from "@/components/home/HomePromise";
 
 export const metadata: Metadata = buildMetadata({
-  title: `About ${site.name} | Our Story`,
+  title: "Our Story",
   description:
     "Sweet Gentlemen brings refined presentation, handcrafted desserts and warm service to celebrations across Colombo and Sri Lanka.",
   path: "/about",

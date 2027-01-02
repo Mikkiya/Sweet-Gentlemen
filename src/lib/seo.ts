@@ -19,18 +19,17 @@ export function buildMetadata({
 }: BuildMetadataArgs): Metadata {
   const url = `${site.url}${path}`;
 
-  // When `image` is omitted, Next.js's file-based opengraph-image convention
-  // (the nearest opengraph-image.tsx in the route segment tree) supplies the
-  // image automatically — see src/app/opengraph-image.tsx for the default.
-  const images = image ? [{ url: image, width: 1200, height: 630, alt: title }] : undefined;
+  const images = [
+    image
+      ? { url: image, width: 1200, height: 630, alt: title }
+      : { url: site.shareImage, width: 1200, height: 630, alt: site.shareImageAlt },
+  ];
 
   return {
     title,
     description,
     alternates: { canonical: url },
-    robots: index
-      ? { index: true, follow: true }
-      : { index: false, follow: false },
+    robots: index ? { index: true, follow: true } : { index: false, follow: false },
     openGraph: {
       title,
       description,
@@ -44,7 +43,7 @@ export function buildMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: image ? [image] : undefined,
+      images,
     },
   };
 }

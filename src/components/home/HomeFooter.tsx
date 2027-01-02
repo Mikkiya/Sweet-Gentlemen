@@ -15,7 +15,7 @@ const social = [
     icon: <IconWhatsApp size={22} />,
   },
   { label: "Instagram", href: site.instagramUrl, icon: <IconInstagram size={22} /> },
-  {
+  site.showEmail && {
     label: "Email",
     href: `mailto:${site.email}`,
     icon: (
@@ -25,7 +25,7 @@ const social = [
       </svg>
     ),
   },
-];
+].filter((item) => item !== false);
 
 const legal = [
   { label: "Privacy", href: "/privacy" },

@@ -95,7 +95,12 @@ export default function PrivacyPage() {
       <p>
         We will post any changes on this page. Our <a href="/terms">terms and conditions</a> cover
         bookings. Questions and requests can be sent to{" "}
-        <a href={`mailto:${site.email}`}>{site.email}</a> or {site.phones[0]}.
+        {site.showEmail && (
+          <>
+            <a href={`mailto:${site.email}`}>{site.email}</a> or{" "}
+          </>
+        )}
+        {site.phones[0]}.
       </p>
     </LegalPage>
   );

@@ -8,6 +8,8 @@ import gardenScooping from "../../public/images/home/scooping-tiramisu.jpg";
 export type EventType = {
   slug: string;
   name: string;
+  /** Browser tab and search result title; the brand name is added after it */
+  seoTitle: string;
   shortName: string;
   heroHeadline: string;
   intro: string;
@@ -19,6 +21,7 @@ export type EventType = {
 export const eventTypes: EventType[] = [
   {
     slug: "weddings",
+    seoTitle: "Wedding Dessert Catering in Colombo",
     name: "Weddings",
     shortName: "Weddings",
     heroHeadline: "A dessert moment your guests will remember",
@@ -30,6 +33,7 @@ export const eventTypes: EventType[] = [
   },
   {
     slug: "engagements",
+    seoTitle: "Engagement Dessert Catering in Colombo",
     name: "Engagements",
     shortName: "Engagements",
     heroHeadline: "Mark the start of your story, sweetly",
@@ -41,6 +45,7 @@ export const eventTypes: EventType[] = [
   },
   {
     slug: "birthdays-and-parties",
+    seoTitle: "Birthday & Party Dessert Catering in Colombo",
     name: "Birthdays & Parties",
     shortName: "Birthdays & Parties",
     heroHeadline: "Milestone birthdays, served with flair",
@@ -52,6 +57,7 @@ export const eventTypes: EventType[] = [
   },
   {
     slug: "corporate-events",
+    seoTitle: "Corporate Event Dessert Catering in Colombo",
     name: "Corporate Events",
     shortName: "Corporate Events",
     heroHeadline: "Launches and client evenings, branded to suit",
@@ -63,6 +69,7 @@ export const eventTypes: EventType[] = [
   },
   {
     slug: "private-gatherings",
+    seoTitle: "Dessert Catering for Private Gatherings in Colombo",
     name: "Private Gatherings",
     shortName: "Private Gatherings",
     heroHeadline: "Intimate occasions, with the same care",

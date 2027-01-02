@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!event) return {};
 
   return buildMetadata({
-    title: `${event.name} Dessert Catering | Sweet Gentlemen`,
+    title: event.seoTitle,
     description: event.intro,
     path: `/events/${event.slug}`,
   });
@@ -47,7 +47,7 @@ export default async function EventPage({ params }: Props) {
       <main id="main">
         <JsonLd
           data={serviceSchema({
-            name: `${event.name} Dessert Catering`,
+            name: event.seoTitle,
             description: event.intro,
             path: `/events/${event.slug}`,
           })}

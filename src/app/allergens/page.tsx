@@ -43,7 +43,12 @@ export default function AllergensPage() {
       </ul>
       <p className="text-left">
         For full ingredient lists or to discuss a guest&apos;s specific allergy, contact us at{" "}
-        <a href={`mailto:${site.email}`}>{site.email}</a> before your event.
+        {site.showEmail ? (
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        ) : (
+          <a href={`tel:${site.phones[0].replace(/\s/g, "")}`}>{site.phones[0]}</a>
+        )}{" "}
+        before your event.
       </p>
     </LegalPage>
   );

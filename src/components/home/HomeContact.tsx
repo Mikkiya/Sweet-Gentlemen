@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { clsx } from "clsx";
 import { IconWhatsApp } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
@@ -7,7 +8,10 @@ import { BowTie } from "./BowTie";
 
 const linkClass = "inline-block py-2 text-white! no-underline hover:opacity-70";
 
-const detailsClass = "mx-auto mt-16 grid max-w-[860px] gap-8 sm:grid-cols-3";
+const detailsClass = clsx(
+  "mx-auto mt-16 grid gap-8",
+  site.showEmail ? "max-w-[860px] sm:grid-cols-3" : "max-w-[580px] sm:grid-cols-2",
+);
 
 /** `bowTie` adds the ribbon that ties itself and brings the details in one by one; used on the home page only. */
 export function HomeContact({ bowTie = false }: { bowTie?: boolean }) {
@@ -20,11 +24,13 @@ export function HomeContact({ bowTie = false }: { bowTie?: boolean }) {
           </a>
         ))}
       </Detail>
-      <Detail label="Email">
-        <a href={`mailto:${site.email}`} className={`${linkClass} break-all`}>
-          {site.email}
-        </a>
-      </Detail>
+      {site.showEmail && (
+        <Detail label="Email">
+          <a href={`mailto:${site.email}`} className={`${linkClass} break-all`}>
+            {site.email}
+          </a>
+        </Detail>
+      )}
       <Detail label="Serving">
         <span className="max-w-[26ch] py-2">{site.serviceAreas.join(", ")}</span>
       </Detail>

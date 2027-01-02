@@ -40,7 +40,10 @@ export function HomeFeedback() {
             as="li"
             variant="side"
             key={item.photo.src}
-            className={clsx("w-[88%] max-w-[540px]", index % 2 === 1 && "from-right self-end")}
+            className={clsx(
+              "w-[88%] max-w-[540px]",
+              feedback.length === 1 ? "self-center" : index % 2 === 1 && "from-right self-end",
+            )}
           >
             <FeedbackCard item={item} />
           </Reveal>
@@ -52,8 +55,7 @@ export function HomeFeedback() {
 
 /** The guest's words, with a round photo rising out of the top of the card. */
 function FeedbackCard({ item }: { item: Feedback }) {
-  const isSample = !item.quote;
-  const rating = item.rating ?? (isSample ? 5 : undefined);
+  const { rating } = item;
   return (
     <figure className="bg-plum/75 rounded-3xl px-5 pb-7 backdrop-blur-md sm:px-8 sm:pb-9">
       <figcaption className="flex items-start gap-4 sm:gap-5">
@@ -62,7 +64,7 @@ function FeedbackCard({ item }: { item: Feedback }) {
         </div>
         <div className="min-w-0 pt-4 sm:pt-5">
           <span className="block font-[family-name:var(--font-display)] text-xl leading-tight sm:text-2xl">
-            {item.name ?? "Guest name"}
+            {item.name}
           </span>
           {rating && (
             <span
@@ -84,11 +86,9 @@ function FeedbackCard({ item }: { item: Feedback }) {
         </div>
       </figcaption>
       <blockquote className="mt-5">
-        <p className="text-lg leading-snug sm:text-xl">
-          {item.quote ?? "The guest’s own words will go here."}
-        </p>
+        <p className="text-lg leading-snug sm:text-xl">{item.quote}</p>
       </blockquote>
-      <p className="micro mt-4 opacity-85">{item.event ?? "Event and place"}</p>
+      {item.event && <p className="micro mt-4 opacity-85">{item.event}</p>}
     </figure>
   );
 }

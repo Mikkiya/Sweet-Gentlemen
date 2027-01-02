@@ -4,6 +4,7 @@ import { productCategories } from "@/content/products";
 import { eventTypes } from "@/content/events";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  // Leaves out /privacy while that page asks search engines not to index it
   const staticRoutes = [
     "",
     "/about",
@@ -11,7 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/packages",
     "/gallery",
     "/contact",
-    "/privacy",
     "/terms",
     "/allergens",
   ];

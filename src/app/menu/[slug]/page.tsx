@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!product) return {};
 
   return buildMetadata({
-    title: `${product.name} | ${product.tagline}`,
+    title: product.seoTitle,
     description: product.description,
     path: `/menu/${product.slug}`,
   });

@@ -1,6 +1,14 @@
 "use client";
 
-import { startTransition, useActionState, useState, type FormEvent, type ReactNode } from "react";
+import {
+  startTransition,
+  useActionState,
+  useState,
+  type FormEvent,
+  type ReactNode,
+  useEffect,
+  useRef,
+} from "react";
 import { useSearchParams } from "next/navigation";
 import { submitEnquiry, type EnquiryState } from "@/app/contact/actions";
 import {
@@ -37,6 +45,12 @@ export function EnquiryForm() {
   const packageInterest = searchParams.get("package") ?? "";
   const cupNames = searchParams.get("names")?.slice(0, 60) ?? "";
   const [state, formAction, pending] = useActionState(submitEnquiry, initialState);
+
+  // The message sits above a long form, so bring it to whoever pressed the button below
+  const alertRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (state.status === "error") alertRef.current?.focus();
+  }, [state]);
 
   // Null until the browser has checked something; the server's answer shows until then.
   const [checkedErrors, setCheckedErrors] = useState<FieldErrors | null>(null);
@@ -113,8 +127,26 @@ export function EnquiryForm() {
       className="flex flex-col gap-6"
     >
       {state.status === "error" && state.message && !Object.keys(checkedErrors ?? {}).length && (
-        <p role="alert" className="text-plum rounded-md bg-rose-200 px-4 py-3">
+        <p
+          ref={alertRef}
+          tabIndex={-1}
+          role="alert"
+          className="text-plum scroll-mt-28 rounded-md bg-rose-200 px-4 py-3"
+        >
           {state.message}
+          {!state.fieldErrors && (
+            <>
+              {" "}
+              <a
+                href={whatsappLink("Hi Sweet Gentlemen, I'd like to check availability.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-plum! underline"
+              >
+                Open WhatsApp
+              </a>
+            </>
+          )}
         </p>
       )}
 

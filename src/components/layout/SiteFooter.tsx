@@ -41,9 +41,11 @@ export function SiteFooter() {
         <div className="col-span-2 flex flex-col gap-3 sm:col-span-1">
           <span className="label">Contact</span>
           <div className="flex flex-col gap-2 text-[15px] leading-[1.5]">
-            <a href={`mailto:${site.email}`} className="no-underline">
-              {site.email}
-            </a>
+            {site.showEmail && (
+              <a href={`mailto:${site.email}`} className="no-underline">
+                {site.email}
+              </a>
+            )}
             {site.phones.map((phone) => (
               <span key={phone}>{phone}</span>
             ))}

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { clsx } from "clsx";
 import { BowTie } from "@/components/home/BowTie";
 import { site, whatsappLink } from "@/content/site";
 
@@ -9,7 +10,14 @@ export function ContactDetails() {
     <section className="bg-plum overflow-x-clip px-5 py-16 text-center text-white sm:px-8 lg:py-24">
       <h2 className="sr-only">Other ways to reach us</h2>
       <BowTie />
-      <dl className="mx-auto grid max-w-[1040px] gap-9 sm:grid-cols-2 lg:grid-cols-4">
+      <dl
+        className={clsx(
+          "mx-auto grid gap-9",
+          site.showEmail
+            ? "max-w-[1040px] sm:grid-cols-2 lg:grid-cols-4"
+            : "max-w-[860px] sm:grid-cols-3",
+        )}
+      >
         <Detail label="Call">
           {site.phones.map((phone) => (
             <a key={phone} href={`tel:${phone.replace(/\s/g, "")}`} className={linkClass}>
@@ -35,11 +43,13 @@ export function ContactDetails() {
             Instagram
           </a>
         </Detail>
-        <Detail label="Email">
-          <a href={`mailto:${site.email}`} className={`${linkClass} break-all`}>
-            {site.email}
-          </a>
-        </Detail>
+        {site.showEmail && (
+          <Detail label="Email">
+            <a href={`mailto:${site.email}`} className={`${linkClass} break-all`}>
+              {site.email}
+            </a>
+          </Detail>
+        )}
         <Detail label="Hours">
           <span className="py-2">Monday to Saturday, 9am to 7pm</span>
           <span className="max-w-[26ch] py-2 opacity-75">{site.serviceAreas.join(", ")}</span>

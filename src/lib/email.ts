@@ -18,16 +18,16 @@ export async function sendEnquiryEmail(data: EnquiryInput) {
   const from = process.env.ENQUIRY_FROM_EMAIL;
 
   if (!resend || !to || !from) {
-    // Not configured yet — caller still treats the enquiry as received and
-    // logs it so nothing is silently lost during setup.
-    console.warn("[email] RESEND_API_KEY / ENQUIRY_TO_EMAIL / ENQUIRY_FROM_EMAIL not set; enquiry not emailed.", {
+    // Logged so the details can be recovered, then reported as a failure so the
+    // visitor is pointed to WhatsApp instead of being told it was sent.
+    console.error("[email] RESEND_API_KEY / ENQUIRY_TO_EMAIL / ENQUIRY_FROM_EMAIL not set; enquiry not emailed.", {
       name: data.name,
       phone: data.phone,
       eventType: data.eventType,
       eventDate: data.eventDate,
       customPackage,
     });
-    return { sent: false as const };
+    throw new Error("Enquiry email is not configured");
   }
 
   const subject = `New enquiry: ${data.eventType} on ${data.eventDate}, ${data.name}`;
@@ -54,6 +54,4 @@ export async function sendEnquiryEmail(data: EnquiryInput) {
     text: lines.join("\n\n"),
   });
   if (error) throw new Error(error.message);
-
-  return { sent: true as const };
 }
